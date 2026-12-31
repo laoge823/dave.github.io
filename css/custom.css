@@ -230,6 +230,105 @@ body,
     'Microsoft YaHei', sans-serif !important;
 }
 
+/* ============================================================
+   四个栏目页
+   ============================================================ */
+
+.column-page {
+  padding: 0.4rem 0;
+}
+
+.column-count {
+  font-size: 0.9rem;
+  opacity: 0.6;
+  margin: 0 0 1.2rem;
+}
+
+.column-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.column-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.2rem;
+  border-bottom: 1px dashed rgba(125, 125, 125, 0.22);
+}
+
+.column-item:last-child {
+  border-bottom: none;
+}
+
+.column-item__title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none !important;
+  transition: color 0.2s;
+}
+
+.column-item__title:hover {
+  color: #b4452f;
+}
+
+.column-item__meta {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  opacity: 0.55;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.column-item__cat {
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+/* 空栏目引导 */
+.column-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.column-empty__title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.6rem;
+}
+
+.column-empty__desc {
+  opacity: 0.65;
+  margin: 0 0 1.6rem;
+}
+
+.column-empty__hint {
+  font-size: 0.88rem;
+  opacity: 0.5;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* 深色模式微调 */
+[data-theme='dark'] .column-item {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .column-item__title:hover {
+  color: #d4694f;
+}
+
 /* ---------- 移动端：抬头压低 ---------- */
 @media screen and (max-width: 768px) {
   #page-header.full_page {
