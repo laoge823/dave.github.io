@@ -1,0 +1,284 @@
+# ============================================================
+# 老歌的博客 · Butterfly 主题配置
+# 后台入口：https://app.pagescms.org
+# ============================================================
+
+# ---------- 导航栏 ----------
+nav:
+  logo:
+  display_title: true
+  display_post_title: true
+  fixed: true
+
+menu:
+  Home: / || fas fa-home
+  专栏: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
+  归档: /archives/ || fas fa-archive
+  风格手册: /manual/ || fas fa-palette
+
+# ---------- 代码块 ----------
+code_blocks:
+  theme: light
+  macStyle: true
+  height_limit: 400
+  word_wrap: false
+  copy: true
+  language: true
+  shrink: false
+  fullpage: false
+
+# ---------- 社交链接 ----------
+social:
+  fab fa-github: https://github.com/laoge823 || GitHub || '#24292e'
+  fas fa-rss: /atom.xml || RSS || '#f26522'
+
+# ---------- 图片 ----------
+favicon: /img/favicon.ico
+
+avatar:
+  # 想显示头像时，把图片传到 source/images/avatar.jpg，再把下面这行改成 /images/avatar.jpg
+  img:
+  effect: false
+
+disable_top_img: false
+
+# 顶部区：不使用图片，统一交给 custom.css 的纯 CSS 渐变处理
+# 注意：这里必须留空字符串（不是 false），否则主题会认为「没有顶部图」，连标题字幕都不渲染
+default_top_img: ''
+index_img: ''
+archive_img: ''
+
+# 封面图：关闭，避免空图占位
+cover:
+  index_enable: false
+  aside_enable: false
+  archives_enable: false
+  default_cover:
+
+# ---------- 文章元信息 ----------
+post_meta:
+  page:
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+  post:
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+
+# ---------- 首页 ----------
+index_site_info_top:
+index_top_img_height: 70vh
+
+subtitle:
+  enable: true
+  effect: true
+  typed_option:
+  source: false
+  sub:
+    - 个人笔记与分享
+    - 记录技术、民俗与影像
+    - 慢慢写，慢慢看
+
+index_layout: 3
+
+index_post_content:
+  method: 1
+  length: 300
+
+# ---------- 目录 TOC ----------
+toc:
+  post: true
+  page: false
+  number: true
+  expand: true
+  style_simple: false
+  scroll_percent: true
+
+# ---------- 版权 ----------
+post_copyright:
+  enable: true
+  decode: false
+  author_href:
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+# ---------- 打赏（关闭） ----------
+reward:
+  enable: false
+
+# ---------- 相关文章 ----------
+related_post:
+  enable: true
+  limit: 3
+  date_type: created
+
+post_pagination: 1
+
+# ---------- 页脚 ----------
+footer:
+  nav:
+  owner:
+    enable: true
+    since: 2026
+  copyright:
+    enable: true
+    version: false
+  custom_text: 慢慢写，慢慢看 · 用 Hexo 搭的个人博客
+
+# ---------- 侧栏 ----------
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+  display:
+    archive: true
+    tag: true
+    category: true
+  card_author:
+    enable: true
+    description: 记录技术、民俗与影像
+    button:
+      enable: true
+      icon: fab fa-github
+      text: 关注我
+      link: https://github.com/laoge823
+  card_announcement:
+    enable: false
+    content:
+  card_recent_post:
+    enable: true
+    limit: 5
+    sort: date
+    sort_order:
+  card_newest_comments:
+    enable: false
+  card_categories:
+    enable: true
+    limit: 8
+    expand: none
+    sort_order:
+  card_tags:
+    enable: true
+    limit: 40
+    color: true
+    custom_colors:
+    orderby: random
+    order: 1
+    sort_order:
+  card_archives:
+    enable: true
+    type: monthly
+    format: YYYY年MM月
+    order: -1
+    limit: 8
+    sort_order:
+  card_post_series:
+    enable: false
+  card_webinfo:
+    enable: true
+    post_count: true
+    last_push_date: true
+    sort_order:
+    runtime_date: 12/31/2026 00:00:00
+
+# ---------- 底部按钮 ----------
+rightside_bottom:
+
+# 繁简转换（关闭）
+translate:
+  enable: false
+
+# 阅读模式
+readmode: true
+
+# ---------- 暗黑模式 ----------
+darkmode:
+  enable: true
+  button: true
+  # 跟随系统：白天浅色，晚上自动深色
+  autoChangeMode: 1
+  start: 19
+  end: 6
+
+rightside_scroll_percent: true
+
+rightside_item_order:
+  enable: true
+  hide:
+  show:
+
+rightside_config_animation: true
+
+# ---------- 锚点 ----------
+anchor:
+  auto_update: false
+  click_to_scroll: false
+
+# ---------- 搜索 ----------
+search:
+  use: local_search
+  placeholder: 搜索文章…
+  local_search:
+    preload: true
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+
+# ---------- 数学公式 ----------
+math:
+  use:
+  per_page: false
+  engineer: mathjax
+
+# ---------- 图表 ----------
+chart:
+  enable: false
+
+# ---------- 特效（全部关闭，保速度） ----------
+canvas_ribbon:
+  enable: false
+canvas_nest:
+  enable: false
+canvas_fluttering_ribbon:
+  enable: false
+fireworks:
+  enable: false
+
+# ---------- 字数统计 ----------
+wordcount:
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+# ---------- 404 ----------
+error_404:
+  enable: false
+
+# ---------- 宠物（关闭） ----------
+pjax:
+  enable: true
+  exclude:
+
+# ---------- 预加载 ----------
+preloader:
+  enable: false
+
+# ---------- 页面进入动画 ----------
+enter_transitions: true
+
+# ---------- 自定义样式注入 ----------
+inject:
+  head:
+    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=1">
+  bottom:

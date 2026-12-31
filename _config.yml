@@ -84,7 +84,7 @@ exclude:
 ignore:
 
 # Extensions
-theme: landscape
+theme: butterfly
 
 # Deployment
 ## 站点由 GitHub Actions 构建后发布，此处无需配置 deploy
@@ -100,3 +100,10 @@ tag_generator:
   enable: true
   per_page: 20
   order_by: -date
+
+# 本地搜索
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
