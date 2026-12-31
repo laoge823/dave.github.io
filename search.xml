@@ -1,22 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>Hello World</title>
-    <url>/dave.github.io/2026/08/12/hello-world/</url>
-    <content><![CDATA[<p>hello world</p>
-]]></content>
-      <categories>
-        <category>随感</category>
-      </categories>
-      <tags>
-        <tag>博客</tag>
-        <tag>个人博客</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>欧洲人，你们该觉醒了</title>
     <url>/dave.github.io/2026/12/31/europe-awaken/</url>
-    <content><![CDATA[<p>昔日欧洲，是启蒙之光、革命之源、人类文明的标尺。今日欧洲，正如雨果预言的末世图景：<strong>文明的外壳光鲜，内里早已蛀空腐烂</strong>。</p>
+    <content><![CDATA[<p class="post-cover"><img src="/dave.github.io/images/europe-awaken.jpg" alt="欧洲人，你们该觉醒了" style="width:100%;border-radius:8px;display:block;margin:0 0 24px"></p><p>昔日欧洲，是启蒙之光、革命之源、人类文明的标尺。今日欧洲，正如雨果预言的末世图景：<strong>文明的外壳光鲜，内里早已蛀空腐烂</strong>。</p>
 <p>请记住：欧洲今日所有动荡、撕裂、衰败，<strong>无一是外力强加，全是自我纵容、自我虚伪、自我腐朽的必然报应</strong>。</p>
 <h2 id="一、精英虚伪：资本的每一寸光鲜，都浸透肮脏"><a href="#一、精英虚伪：资本的每一寸光鲜，都浸透肮脏" class="headerlink" title="一、精英虚伪：资本的每一寸光鲜，都浸透肮脏"></a>一、精英虚伪：资本的每一寸光鲜，都浸透肮脏</h2><p>马克思在《资本论》早有断言：<strong>资本来到世间，从头到脚，每个毛孔都滴着血和肮脏的东西。</strong></p>
 <p>欧洲接纳难民，从来不是世人歌颂的人道悲悯，是顶层赤裸裸的资本算计。</p>
@@ -54,6 +41,19 @@
         <tag>欧洲</tag>
         <tag>文明</tag>
         <tag>政治评论</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <url>/dave.github.io/2026/08/12/hello-world/</url>
+    <content><![CDATA[<p>hello world</p>
+]]></content>
+      <categories>
+        <category>随感</category>
+      </categories>
+      <tags>
+        <tag>博客</tag>
+        <tag>个人博客</tag>
       </tags>
   </entry>
 </search>
