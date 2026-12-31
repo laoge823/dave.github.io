@@ -16,7 +16,6 @@ menu:
   菁华: /jinghua/ || fas fa-bookmark
   视听: /shiting/ || fas fa-photo-video
   学习: /xuexi/ || fas fa-graduation-cap
-  风格手册: /manual/ || fas fa-palette
 
 # ---------- 代码块 ----------
 code_blocks:
