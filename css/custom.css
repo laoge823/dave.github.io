@@ -329,6 +329,30 @@ body,
   color: #d4694f;
 }
 
+/* ============================================================
+   侧栏移到左侧
+   主题的 aside.position 只改内边距，不改排列顺序，
+   真正的左右靠 flex 的 order 控制：侧栏 order 设为 -1 即排到最前
+   ============================================================ */
+@media screen and (min-width: 901px) {
+  #content-inner.layout #aside-content {
+    order: -1;
+    padding-right: 15px;
+    padding-left: 0;
+  }
+
+  #content-inner.layout #recent-posts,
+  #content-inner.layout #article-container,
+  #content-inner.layout #page {
+    order: 0;
+  }
+}
+
+#recent-posts,
+#aside-content {
+  min-width: 0;
+}
+
 /* ---------- 移动端：抬头压低 ---------- */
 @media screen and (max-width: 768px) {
   #page-header.full_page {
