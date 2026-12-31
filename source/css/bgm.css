@@ -1,0 +1,268 @@
+/* ============================================================
+   背景音乐播放器
+   设计：
+   - 右下角一枚圆形唱针按钮，点击开合播放面板
+   - 首次进站弹一个小提示，引导点击开启（浏览器禁止自动出声）
+   - 记住用户选择：关闭过就不再弹提示，下次进来不打扰
+   ============================================================ */
+
+#bgm-player {
+  position: fixed;
+  right: 22px;
+  bottom: 84px;
+  z-index: 999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+}
+
+/* ---------- 唱针按钮 ---------- */
+#bgm-toggle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #1a2438 0%, #2f5d62 100%);
+  color: #fff;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(12, 22, 36, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+#bgm-toggle:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 22px rgba(12, 22, 36, 0.42);
+}
+
+/* 播放中：唱片旋转 + 光圈脉动 */
+#bgm-player.playing #bgm-toggle {
+  animation: bgm-breathe 3.2s ease-in-out infinite;
+}
+
+#bgm-player.playing #bgm-toggle .bgm-icon {
+  animation: bgm-spin 6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes bgm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bgm-breathe {
+  0%,
+  100% {
+    box-shadow: 0 4px 16px rgba(12, 22, 36, 0.32);
+  }
+  50% {
+    box-shadow: 0 4px 26px rgba(47, 93, 98, 0.62);
+  }
+}
+
+/* ---------- 展开面板 ---------- */
+#bgm-panel {
+  position: absolute;
+  right: 0;
+  bottom: 60px;
+  width: 236px;
+  padding: 14px 15px 13px;
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.97);
+  border: 1px solid rgba(217, 207, 191, 0.9);
+  box-shadow: 0 10px 32px rgba(12, 22, 36, 0.18);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#bgm-player.open #bgm-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.bgm-title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #232724;
+  letter-spacing: 0.04em;
+  margin: 0 0 2px;
+}
+
+.bgm-desc {
+  font-size: 11.5px;
+  color: #8a8377;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+/* 进度条 */
+.bgm-progress {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(35, 39, 36, 0.12);
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.bgm-progress__bar {
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #b4452f, #2f5d62);
+  transition: width 0.2s linear;
+}
+
+.bgm-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #8a8377;
+  font-variant-numeric: tabular-nums;
+}
+
+.bgm-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.bgm-btn {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 6px;
+  border: 1px solid rgba(35, 39, 36, 0.16);
+  background: transparent;
+  color: #4a4a44;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.bgm-btn:hover {
+  border-color: #2f5d62;
+  color: #2f5d62;
+}
+
+.bgm-btn--primary {
+  background: #2f5d62;
+  border-color: #2f5d62;
+  color: #fff;
+}
+
+.bgm-btn--primary:hover {
+  background: #26504f;
+  color: #fff;
+}
+
+/* ---------- 首次提示气泡 ---------- */
+#bgm-hint {
+  position: fixed;
+  right: 84px;
+  bottom: 92px;
+  z-index: 998;
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: rgba(26, 36, 56, 0.94);
+  color: #fff;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(12, 22, 36, 0.3);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+}
+
+#bgm-hint.show {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+#bgm-hint::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  margin-top: -5px;
+  width: 10px;
+  height: 10px;
+  background: rgba(26, 36, 56, 0.94);
+  transform: rotate(45deg);
+}
+
+/* ---------- 暗色模式 ---------- */
+[data-theme='dark'] #bgm-panel {
+  background: rgba(28, 34, 42, 0.97);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .bgm-title {
+  color: #e8e6e1;
+}
+
+[data-theme='dark'] .bgm-desc,
+[data-theme='dark'] .bgm-meta {
+  color: #9a958c;
+}
+
+[data-theme='dark'] .bgm-progress {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .bgm-btn {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #cfcac2;
+}
+
+[data-theme='dark'] .bgm-btn:hover {
+  border-color: #6aa5a8;
+  color: #6aa5a8;
+}
+
+[data-theme='dark'] .bgm-btn--primary {
+  background: #2f5d62;
+  border-color: #2f5d62;
+  color: #fff;
+}
+
+/* ---------- 移动端 ---------- */
+@media screen and (max-width: 768px) {
+  #bgm-player {
+    right: 14px;
+    bottom: 74px;
+  }
+
+  #bgm-toggle {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+
+  #bgm-panel {
+    width: 208px;
+  }
+
+  #bgm-hint {
+    right: 68px;
+    bottom: 80px;
+    font-size: 12px;
+  }
+}

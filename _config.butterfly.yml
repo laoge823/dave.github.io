@@ -265,7 +265,7 @@ wordcount:
 error_404:
   enable: false
 
-# ---------- 宠物（关闭） ----------
+# ---------- 后台音乐 ----------
 pjax:
   enable: true
   exclude:
@@ -281,4 +281,6 @@ enter_transitions: true
 inject:
   head:
     - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=12">
+    - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=1">
   bottom:
+    - <script src="/dave.github.io/js/bgm.js?v=1" defer></script>
