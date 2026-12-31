@@ -4,10 +4,26 @@
 # 配置仓库：laoge823/dave.github.io  分支：source
 # ============================================================
 
-# 图片与视频上传位置（Hexo 会把 source/images 原样复制到站点根目录）
+# 上传规则：图片和视频分开放，各自限制格式与大小
+# GitHub 硬限制：网页上传单文件最大 25MB，超过 100MB 直接被拒
 media:
-  input: source/images
-  output: /images
+  - name: images
+    label: 图片
+    icon: Image01
+    input: source/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif, svg, avif]
+    maxsize: 5MB
+    rename: safe
+
+  - name: videos
+    label: 视频
+    icon: Video01
+    input: source/images/videos
+    output: /images/videos
+    extensions: [mp4, webm, ogv]
+    maxsize: 20MB
+    rename: safe
 
 content:
   # ---------- 文章 ----------
