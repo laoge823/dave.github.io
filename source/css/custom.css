@@ -1,13 +1,14 @@
 /* ============================================================
    老歌的博客 · 自定义样式
    1. 纯 CSS 抬头（不加载图片，秒开）
-   2. 细节修饰
+   2. 深浅色分别配色
+   3. 细节修饰
    ============================================================ */
 
-/* ---------- 纯 CSS 抬头：水墨渐变 + 光晕 ---------- */
+/* ---------- 纯 CSS 抬头：水墨渐变 + 光晕（浅色） ---------- */
 #page-header.full_page,
 #page-header.not-top-img {
-  background: linear-gradient(135deg, #1f2a44 0%, #2d3e5f 38%, #4a5a72 62%, #7d8a99 100%) !important;
+  background: linear-gradient(135deg, #1a2438 0%, #26344e 34%, #3d4f68 62%, #5f7188 100%) !important;
   position: relative;
   overflow: hidden;
 }
@@ -17,61 +18,78 @@
 #page-header.not-top-img::before {
   content: '';
   position: absolute;
-  top: -22%;
-  left: -12%;
-  width: 62%;
-  height: 165%;
-  background: radial-gradient(ellipse at 38% 45%, rgba(180, 69, 47, 0.42) 0%, rgba(180, 69, 47, 0.14) 38%, transparent 68%);
+  top: -24%;
+  left: -14%;
+  width: 64%;
+  height: 168%;
+  background: radial-gradient(ellipse at 38% 45%, rgba(180, 69, 47, 0.46) 0%, rgba(180, 69, 47, 0.15) 38%, transparent 68%);
   transform: rotate(-16deg);
   pointer-events: none;
 }
 
-/* 抽象光晕：右侧靛青 */
+/* 抽象光晕：右下靛青 */
 #page-header.full_page::after,
 #page-header.not-top-img::after {
   content: '';
   position: absolute;
-  right: -18%;
-  bottom: -42%;
-  width: 72%;
-  height: 148%;
-  background: radial-gradient(circle at 50% 50%, rgba(47, 93, 98, 0.5) 0%, rgba(47, 93, 98, 0.16) 42%, transparent 70%);
+  right: -20%;
+  bottom: -46%;
+  width: 74%;
+  height: 152%;
+  background: radial-gradient(circle at 50% 50%, rgba(47, 93, 98, 0.48) 0%, rgba(47, 93, 98, 0.14) 44%, transparent 70%);
   pointer-events: none;
+}
+
+/* 深色模式：抬头压更暗，与暗色正文衔接 */
+[data-theme='dark'] #page-header.full_page,
+[data-theme='dark'] #page-header.not-top-img {
+  background: linear-gradient(135deg, #0b111c 0%, #131c2b 38%, #1e2a3a 66%, #2b3947 100%) !important;
+}
+
+[data-theme='dark'] #page-header.full_page::before,
+[data-theme='dark'] #page-header.not-top-img::before {
+  background: radial-gradient(ellipse at 38% 45%, rgba(180, 69, 47, 0.34) 0%, rgba(180, 69, 47, 0.1) 38%, transparent 66%);
+}
+
+[data-theme='dark'] #page-header.full_page::after,
+[data-theme='dark'] #page-header.not-top-img::after {
+  background: radial-gradient(circle at 50% 50%, rgba(47, 93, 98, 0.38) 0%, rgba(47, 93, 98, 0.1) 44%, transparent 68%);
 }
 
 /* 抬头文字层压在装饰之上 */
 #page-header #site-title,
 #page-header #site-subtitle,
 #page-header #scroll-down,
-#page-header .post-info {
+#page-header .post-info,
+#page-header #page-site-info {
   position: relative;
   z-index: 2;
 }
 
-/* 标题加一点字间距和阴影，压住背景 */
+/* 标题字间距与投影 */
 #page-header #site-title {
   letter-spacing: 0.08em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.32);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.36);
 }
 
-/* ---------- 非首页窄抬头：同一套配色，压低高度 ---------- */
+/* ---------- 导航栏毛玻璃 ---------- */
 #page-header.nav-fixed #nav {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.86);
 }
 
 [data-theme='dark'] #page-header.nav-fixed #nav {
-  background: rgba(18, 18, 18, 0.78);
+  background: rgba(16, 18, 22, 0.8);
 }
 
-/* ---------- 卡片与文章细节 ---------- */
+/* ---------- 卡片悬停 ---------- */
 .card-hover:hover {
   transform: translateY(-3px);
   transition: transform 0.28s ease;
 }
 
-/* 文章标题用衬线体，正文保持无衬线 */
+/* ---------- 文章细节 ---------- */
 #article-container h1,
 #article-container h2,
 #article-container h3 {
@@ -81,22 +99,51 @@
 /* 引用块：左侧朱砂竖线 */
 #article-container blockquote {
   border-left: 3px solid #b4452f;
-  background: rgba(180, 69, 47, 0.04);
+  background: rgba(180, 69, 47, 0.05);
   border-radius: 0 6px 6px 0;
 }
 
-/* 表格更清爽 */
+/* 表格 */
 #article-container table {
   border-collapse: collapse;
 }
 
 #article-container table th {
-  background: rgba(47, 93, 98, 0.08);
+  background: rgba(47, 93, 98, 0.09);
 }
 
-/* 图片统一圆角，不留生硬直角 */
+/* 图片圆角 */
 #article-container img:not(.emoji) {
   border-radius: 8px;
+}
+
+/* ---------- 侧栏头像：没有头像图时，用 CSS 画一个字母标记 ---------- */
+/* 主题结构：.card-info > .avatar-img > img，姓名是 .author-info-name */
+.card-info .avatar-img img {
+  display: none !important;
+}
+
+.card-info .avatar-img {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b4452f 0%, #2f5d62 100%);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+.card-info .avatar-img::after {
+  content: '歌';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0;
 }
 
 /* ---------- 滚动条 ---------- */
@@ -114,14 +161,22 @@
   background: rgba(47, 93, 98, 0.6);
 }
 
-/* ---------- 移动端适配：抬头别太高 ---------- */
+/* ---------- 移动端：抬头压低 ---------- */
 @media screen and (max-width: 768px) {
   #page-header.full_page {
-    height: 62vh !important;
+    height: 52vh !important;
   }
 
   #page-header #site-title {
     font-size: 1.9rem !important;
     letter-spacing: 0.05em;
+  }
+
+  .card-info .avatar-img {
+    width: 88px;
+    height: 88px;
+  }
+  .card-info .avatar-img::after {
+    font-size: 34px;
   }
 }
