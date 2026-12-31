@@ -5,8 +5,50 @@
    3. 细节修饰
    ============================================================ */
 
-/* ---------- 纯 CSS 抬头：水墨渐变 + 光晕（浅色） ---------- */
-#page-header.full_page,
+/* ============================================================
+   首页抬头：实景照片（战机）
+   照片是浅蓝天空，白色站名会看不清，
+   所以在图上叠一层从左上到右下的深色蒙版压住亮度。
+   文章页仍走纯 CSS 水墨渐变，不换图。
+   ============================================================ */
+#page-header.full_page {
+  background:
+    linear-gradient(105deg,
+      rgba(12, 20, 34, 0.82) 0%,
+      rgba(16, 26, 42, 0.70) 32%,
+      rgba(20, 32, 50, 0.52) 58%,
+      rgba(24, 38, 58, 0.40) 100%),
+    url('/dave.github.io/images/hero-plane.jpg') center 42% / cover no-repeat !important;
+}
+
+/* 首页抬头不再需要水墨色块，避免和照片打架 */
+#page-header.full_page::before {
+  background: radial-gradient(ellipse at 30% 60%, rgba(11, 18, 30, 0.55) 0%, rgba(11, 18, 30, 0.18) 45%, transparent 72%);
+  transform: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#page-header.full_page::after {
+  display: none;
+}
+
+/* 深色模式下照片再压暗一点 */
+[data-theme='dark'] #page-header.full_page {
+  background:
+    linear-gradient(105deg,
+      rgba(5, 9, 16, 0.90) 0%,
+      rgba(8, 14, 24, 0.80) 32%,
+      rgba(10, 18, 30, 0.62) 58%,
+      rgba(12, 22, 36, 0.50) 100%),
+    url('/dave.github.io/images/hero-plane.jpg') center 42% / cover no-repeat !important;
+}
+
+/* ============================================================
+   文章页 / 归档页抬头：纯 CSS 水墨渐变（保持不变）
+   ============================================================ */
 #page-header.not-top-img,
 #page-header.post-bg {
   background: linear-gradient(135deg, #1a2438 0%, #26344e 34%, #3d4f68 62%, #5f7188 100%) !important;
@@ -15,7 +57,6 @@
 }
 
 /* 抽象水墨色块：左上朱砂斜带 */
-#page-header.full_page::before,
 #page-header.not-top-img::before,
 #page-header.post-bg::before {
   content: '';
@@ -30,7 +71,6 @@
 }
 
 /* 抽象光晕：右下靛青 */
-#page-header.full_page::after,
 #page-header.not-top-img::after,
 #page-header.post-bg::after {
   content: '';
@@ -43,20 +83,17 @@
   pointer-events: none;
 }
 
-/* 深色模式：抬头压更暗，与暗色正文衔接 */
-[data-theme='dark'] #page-header.full_page,
+/* 深色模式：文章页抬头压更暗，与暗色正文衔接 */
 [data-theme='dark'] #page-header.not-top-img,
 [data-theme='dark'] #page-header.post-bg {
   background: linear-gradient(135deg, #0b111c 0%, #131c2b 38%, #1e2a3a 66%, #2b3947 100%) !important;
 }
 
-[data-theme='dark'] #page-header.full_page::before,
 [data-theme='dark'] #page-header.not-top-img::before,
 [data-theme='dark'] #page-header.post-bg::before {
   background: radial-gradient(ellipse at 38% 45%, rgba(180, 69, 47, 0.34) 0%, rgba(180, 69, 47, 0.1) 38%, transparent 66%);
 }
 
-[data-theme='dark'] #page-header.full_page::after,
 [data-theme='dark'] #page-header.not-top-img::after,
 [data-theme='dark'] #page-header.post-bg::after {
   background: radial-gradient(circle at 50% 50%, rgba(47, 93, 98, 0.38) 0%, rgba(47, 93, 98, 0.1) 44%, transparent 68%);
