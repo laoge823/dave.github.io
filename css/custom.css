@@ -7,7 +7,8 @@
 
 /* ---------- 纯 CSS 抬头：水墨渐变 + 光晕（浅色） ---------- */
 #page-header.full_page,
-#page-header.not-top-img {
+#page-header.not-top-img,
+#page-header.post-bg {
   background: linear-gradient(135deg, #1a2438 0%, #26344e 34%, #3d4f68 62%, #5f7188 100%) !important;
   position: relative;
   overflow: hidden;
@@ -15,7 +16,8 @@
 
 /* 抽象水墨色块：左上朱砂斜带 */
 #page-header.full_page::before,
-#page-header.not-top-img::before {
+#page-header.not-top-img::before,
+#page-header.post-bg::before {
   content: '';
   position: absolute;
   top: -24%;
@@ -29,7 +31,8 @@
 
 /* 抽象光晕：右下靛青 */
 #page-header.full_page::after,
-#page-header.not-top-img::after {
+#page-header.not-top-img::after,
+#page-header.post-bg::after {
   content: '';
   position: absolute;
   right: -20%;
@@ -42,17 +45,20 @@
 
 /* 深色模式：抬头压更暗，与暗色正文衔接 */
 [data-theme='dark'] #page-header.full_page,
-[data-theme='dark'] #page-header.not-top-img {
+[data-theme='dark'] #page-header.not-top-img,
+[data-theme='dark'] #page-header.post-bg {
   background: linear-gradient(135deg, #0b111c 0%, #131c2b 38%, #1e2a3a 66%, #2b3947 100%) !important;
 }
 
 [data-theme='dark'] #page-header.full_page::before,
-[data-theme='dark'] #page-header.not-top-img::before {
+[data-theme='dark'] #page-header.not-top-img::before,
+[data-theme='dark'] #page-header.post-bg::before {
   background: radial-gradient(ellipse at 38% 45%, rgba(180, 69, 47, 0.34) 0%, rgba(180, 69, 47, 0.1) 38%, transparent 66%);
 }
 
 [data-theme='dark'] #page-header.full_page::after,
-[data-theme='dark'] #page-header.not-top-img::after {
+[data-theme='dark'] #page-header.not-top-img::after,
+[data-theme='dark'] #page-header.post-bg::after {
   background: radial-gradient(circle at 50% 50%, rgba(47, 93, 98, 0.38) 0%, rgba(47, 93, 98, 0.1) 44%, transparent 68%);
 }
 
