@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 动漫风格选型手册</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B4452F'/%3E%3Cpath d='M10 22 L22 10' stroke='%23FFFDF9' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%23FFFDF9'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#F3EEE6; --card:#FFFDF9; --ink:#232724; --muted:#6B6257;
+    --cinnabar:#B4452F; --indigo:#2F5D62; --brown:#8A6A4A; --line:#D9CFBF; --soft:#EAE2D4;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ===== 头部 ===== */
+  header.top{padding:40px 0 22px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--brown);margin-bottom:10px}
+  h1{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:.04em}
+  .sub{margin-top:10px;color:var(--muted);max-width:640px;font-size:14.5px}
+  .negbox{margin-top:18px;background:var(--soft);border:1px dashed var(--brown);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .negbox .lbl{font-family:var(--serif);color:var(--cinnabar);white-space:nowrap;padding-top:2px}
+  .negbox code{flex:1;min-width:240px;font-size:13px;color:var(--ink);word-break:break-all}
+
+  /* ===== 工具栏 ===== */
+  .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:22px 0 18px}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-family:var(--sans);font-size:16px;color:var(--ink)}
+  .search input:focus{outline:none;border-color:var(--indigo)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:var(--sans)}
+  .chip.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+  /* ===== 卡片网格 ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .card-head{display:flex;align-items:center;gap:10px}
+  .dim{font-size:11.5px;letter-spacing:.08em;color:#fff;background:var(--indigo);border-radius:6px;padding:3px 8px;white-space:nowrap}
+  .dim.d-render{background:var(--brown)}
+  .dim.d-region{background:var(--indigo)}
+  .dim.d-color{background:var(--cinnabar)}
+  .dim.d-mood{background:#5C6B4A}
+  .dim.d-anchor{background:#7A5C7A}
+  .card h3{font-family:var(--serif);font-size:18px;font-weight:700}
+  .tags{font-size:12.5px;color:var(--brown);word-break:break-all}
+  .feature{font-size:13.5px;color:var(--ink)}
+  .topics{font-size:13px;color:var(--muted)}
+  .topics b{color:var(--ink);font-weight:600}
+  .prompt{margin-top:auto;background:var(--soft);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+  .prompt code{flex:1;font-size:12.5px;line-height:1.6;color:var(--ink);word-break:break-all;font-family:ui-monospace,"Consolas",monospace}
+  .copy{border:1px solid var(--line);background:var(--card);border-radius:8px;width:34px;height:34px;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .copy svg{width:16px;height:16px;stroke:var(--indigo)}
+  .copy:hover{background:var(--indigo)}
+  .copy:hover svg{stroke:#fff}
+  .count{font-size:13px;color:var(--muted);padding:4px 0 14px}
+  .empty{padding:50px 0;text-align:center;color:var(--muted)}
+
+  /* ===== 速查表 ===== */
+  section.ref{padding:26px 0 40px}
+  section.ref h2{font-family:var(--serif);font-size:23px;margin-bottom:6px}
+  section.ref .rsub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  col.c-topic{width:22%} col.c-pri{width:44%} col.c-alt{width:34%}
+  th,td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top;text-align:left}
+  th{font-family:var(--serif);background:var(--soft);color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.pri{color:var(--indigo)}
+  td.alt{color:var(--muted)}
+
+  /* ===== 公式 ===== */
+  .formula{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .formula h2{font-family:var(--serif);font-size:20px;margin-bottom:12px}
+  .formula p{font-size:14px;color:var(--ink)}
+  .formula .fline{margin-top:12px;background:var(--soft);border-radius:10px;padding:13px 15px;font-size:13px;word-break:break-all}
+  .formula .fline code{font-family:ui-monospace,"Consolas",monospace}
+
+  /* ===== toast ===== */
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+  #toast.show{opacity:.95}
+
+  @media (max-width:640px){
+    h1{font-size:25px}
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:0 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">AIGC 量产选型 · 风格与提示词对照</div>
+    <h1>AI 动漫风格选型手册</h1>
+    <p class="sub">按渲染形态、地域流派、上色技法、题材情绪、质感锚点五个维度穷举可被 AI 识别的动漫风格；每条附视觉特征、适配选题与可直接复制的提示词标签。</p>
+    <div class="negbox">
+      <span class="lbl">通用负面词</span>
+      <code id="negText">3D 塑料感, 畸形手指, 面部崩坏, 文字乱码, 现代穿帮, 多余肢体, 噪点脏污, 低分辨率, 水印</code>
+      <button class="copy" data-copy="negText" title="复制通用负面词" aria-label="复制通用负面词">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="搜索风格名、标签、选题关键词…">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有匹配的风格，换个关键词试试。</div>
+
+  <section class="ref">
+    <h2>选题速查：直接按题材选风格</h2>
+    <p class="rsub">面向传统文化、民俗传说、工艺科普、神话祥瑞等量产方向，首选与备选对照。</p>
+    <div class="tablewrap">
+      <table>
+        <colgroup><col class="c-topic"><col class="c-pri"><col class="c-alt"></colgroup>
+        <thead><tr><th>选题类型</th><th>首选风格组合</th><th>备选</th></tr></thead>
+        <tbody id="refBody"></tbody>
+      </table>
+    </div>
+
+    <div class="formula">
+      <h2>提示词组合公式</h2>
+      <p>AI 风格由五个维度叠加，写提示词时各取一项，再补镜头与光影即可。</p>
+      <div class="fline"><code>渲染形态 + 地域流派 + 上色技法 + 题材情绪 + 质感锚点 + 镜头光影</code></div>
+      <div class="fline"><code>示例：2D Chinese guochao animation, lianhuanhua line art, flat cel color, folklore mood, warm earthy palette, hand-painted texture, medium shot, cinematic warm light —— 国潮二维，连环画白描，民俗志怪，暖褐色调</code></div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const DIMS = [
+  {key:"all", label:"全部"},
+  {key:"render", label:"渲染形态"},
+  {key:"region", label:"地域流派"},
+  {key:"color", label:"上色技法"},
+  {key:"mood", label:"题材情绪"},
+  {key:"anchor", label:"质感锚点"}
+];
+
+const RAW = [
+  // ===== 渲染形态 =====
+  {dim:"render", name:"3D 卡通渲染", tags:"3D cartoon render, PBR toon shading, stylized 3D",
+   feature:"立体建模、材质细腻、卡通明暗、电影光影，头身比写实偏卡通。",
+   topics:"历史人物正片、仙侠主角、非遗匠人形象、品牌 IP 主角",
+   prompt:"3D cartoon render, Chinese animation movie style, PBR toon shading, stylized 3D, detailed fabric and hair, cinematic warm lighting, shallow depth of field, 国漫电影质感"},
+  {dim:"render", name:"3D 写实动画", tags:"3D realistic animation, Pixar style, render engine",
+   feature:"接近真人比例，皮肤毛发写实，院线级光影与材质。",
+   topics:"人物传记、历史场景复原、产品拟人化、科普拟人讲解",
+   prompt:"3D realistic animation, Pixar style, render engine, lifelike skin and hair, cinematic lighting, realistic proportions, polished materials, 3D 写实动画"},
+  {dim:"render", name:"2D 手绘动画", tags:"2D hand-drawn anime, hand-painted frame",
+   feature:"手绘线条可见，帧动画感，色块与笔触保留，造型自由。",
+   topics:"民间故事、连环画式叙事、抒情过渡段落",
+   prompt:"2D hand-drawn anime, hand-painted animation frame, visible brush strokes, flat color, expressive line art, 二维手绘动画"},
+  {dim:"render", name:"黏土/定格动画", tags:"claymation, stop-motion, plasticine texture",
+   feature:"粘土质感、微缩场景、手工凹凸痕迹，造型可爱拙趣。",
+   topics:"低幼启蒙、萌物拟人、节庆民俗、工艺玩具类内容",
+   prompt:"claymation, stop-motion animation, plasticine texture, miniature set, handmade imperfections, soft warm light, 黏土定格"},
+  {dim:"render", name:"像素风", tags:"pixel art, 16-bit, retro game sprite",
+   feature:"像素颗粒、限定色板、复古游戏构图与质感。",
+   topics:"科技科普、历史时间线、游戏化知识讲解、复古怀旧选题",
+   prompt:"pixel art, 16-bit retro game sprite, limited color palette, pixel grain, clean composition, 像素风"},
+  {dim:"render", name:"剪纸/折纸风", tags:"paper cutout, origami, paper texture, layered paper",
+   feature:"纸片分层、镂空剪影、投影与纸张纤维，平面装饰感。",
+   topics:"非遗剪纸、皮影、民俗窗花、节日主题、儿童绘本",
+   prompt:"paper cutout animation, layered paper, origami, cut-out silhouette, paper fiber texture, decorative folk pattern, 剪纸折纸"},
+  {dim:"render", name:"偶/沙画/皮影风", tags:"shadow puppet, sand animation, wooden puppet",
+   feature:"剪影轮廓、皮影镂刻、流沙晕染、戏台舞台感。",
+   topics:"皮影戏、地方戏曲、神话传说、仪式礼仪类选题",
+   prompt:"Chinese shadow puppet, sand painting animation, wooden puppet, carved silhouette, stage lighting, oriental folklore, 皮影偶动画"},
+
+  // ===== 地域流派 =====
+  {dim:"region", name:"日漫风", tags:"Japanese anime, cel-shaded, shonen / shoujo / chibi",
+   feature:"大眼尖脸、线条利落、平涂高光、表情夸张，流派细分多。",
+   topics:"拟人化动物角色、青春成长、萌宠搭档、情绪激烈的冲突镜头",
+   prompt:"Japanese anime style, cel-shaded, clean linework, large expressive eyes, flat highlights, dynamic expression, 日漫风"},
+  {dim:"region", name:"美漫风", tags:"American comic, superhero, retro cartoon, graphic novel",
+   feature:"粗黑轮廓、大色块、夸张肌肉、网点与拟声词，爽感强。",
+   topics:"英雄叙事、励志逆袭、硬核对抗题材、爽感短剧",
+   prompt:"American comic style, bold outlines, big flat color blocks, heroic proportions, halftone dots, dynamic action, 美漫风"},
+  {dim:"region", name:"国漫风", tags:"Chinese donghua, guochao, New Year painting, lianhuanhua, baimiao",
+   feature:"东方脸型、传统服饰纹样、线条写意、民间色彩，你的主赛道。",
+   topics:"地方史、非遗、传说典故、民俗市井、武侠仙侠、节庆礼俗",
+   prompt:"Chinese donghua, guochao style, traditional costume and patterns, oriental facial features, folk color palette, 国漫风"},
+  {dim:"region", name:"韩漫风", tags:"Korean manhwa, webtoon, aesthetic thick paint",
+   feature:"长条构图、五官精致、厚涂唯美、皮肤通透细腻。",
+   topics:"言情故事、人物特写、唯美古风情感线、女性向选题",
+   prompt:"Korean manhwa, webtoon aesthetic, refined features, soft translucent skin, painterly shading, romantic mood, 韩漫风"},
+  {dim:"region", name:"欧漫/法漫风", tags:"Franco-Belgian comic, ligne claire, vintage picture book",
+   feature:"清线勾边、平涂设色、复古绘本构图，气质温和幽默。",
+   topics:"童话寓言、知识绘本、旅行见闻、温和科普",
+   prompt:"European comic, ligne claire, clean outlines, flat wash, vintage picture book, gentle composition, 欧漫风"},
+  {dim:"region", name:"细密画/异域风", tags:"miniature painting, intricate pattern, rich color",
+   feature:"装饰纹样密集、配色浓烈、平面化构图，异域装饰感。",
+   topics:"异域文化对照、丝绸之路与中外交流类选题",
+   prompt:"Persian miniature painting, intricate decorative pattern, rich saturated colors, flat perspective, ornamentation, 细密画风"},
+
+  // ===== 上色技法 =====
+  {dim:"color", name:"赛璐璐平涂", tags:"cel shading, flat color, hard-edge shadow",
+   feature:"硬边阴影、色块干净、典型动画赛璐璐感。",
+   topics:"叙事对白、角色出场、日常情节",
+   prompt:"cel shading, flat color, hard-edge shadow, clean color blocks, anime cel look, 赛璐璐平涂"},
+  {dim:"color", name:"厚涂", tags:"thick painting, painterly, impasto",
+   feature:"笔触堆叠、体积靠色块塑造、写实厚重。",
+   topics:"人物情绪特写、内心戏、史诗镜头、封面主视觉",
+   prompt:"thick-painted illustration, impasto brushwork, painterly volume, heavy texture, dramatic lighting, 厚涂"},
+  {dim:"color", name:"半厚涂", tags:"semi-realistic painting, soft shading",
+   feature:"厚涂底子加柔和过渡，介于平涂与厚涂之间。",
+   topics:"古风人物、唯美主角、插画式海报",
+   prompt:"semi-realistic painting, soft shading, blended transitions, balanced detail, elegant portrait, 半厚涂"},
+  {dim:"color", name:"水彩", tags:"watercolor, soft wash, paper bleed",
+   feature:"水痕晕染、透明叠色、边缘柔和湿润。",
+   topics:"抒情空镜、自然景物、萌系治愈、诗词意境",
+   prompt:"watercolor illustration, soft wash, transparent layering, paper bleed, gentle soft edges, 水彩"},
+  {dim:"color", name:"工笔重彩", tags:"Chinese gongbi, fine brushwork, mineral pigment",
+   feature:"线条细密、设色浓艳、描金勾线，设色考究。",
+   topics:"传统仕女、器物纹样、祥瑞神兽、非遗工艺展示",
+   prompt:"Chinese gongbi fine brushwork, mineral pigment colors, fine detailed linework, gold outlining, traditional pattern, 工笔重彩"},
+  {dim:"color", name:"水墨写意", tags:"Chinese ink wash, xieyi, rice paper, negative space",
+   feature:"墨分五色、大面积留白、皴擦笔触、宣纸肌理。",
+   topics:"山水空镜、武侠意境、诗词配画、片头片尾",
+   prompt:"Chinese ink wash painting, xieyi style, rice paper texture, generous negative space, ink gradation, brushstroke texture, 水墨写意"},
+  {dim:"color", name:"油画质感", tags:"oil painting, canvas texture, chiaroscuro",
+   feature:"布面肌理、明暗对照、古典厚重氛围。",
+   topics:"历史正剧、人物群像、沧桑题材、博物馆感画面",
+   prompt:"oil painting, canvas texture, chiaroscuro lighting, classical tones, thick brush texture, 油画质感"},
+  {dim:"color", name:"粉彩/蜡笔", tags:"pastel, crayon, chalk texture",
+   feature:"粉末颗粒、色阶柔和、童趣手绘感。",
+   topics:"儿童启蒙、温馨日常、低幼科普",
+   prompt:"pastel and crayon texture, soft powder grain, gentle colors, childlike hand drawing, 粉彩蜡笔"},
+  {dim:"color", name:"马克笔", tags:"marker illustration, hand lettering",
+   feature:"笔触叠痕、明快色块、手绘标识感强。",
+   topics:"知识图解、步骤拆解、科普流程画面",
+   prompt:"marker illustration, visible marker strokes, bright blocks, hand-drawn diagram, clean outline, 马克笔"},
+  {dim:"color", name:"矢量扁平", tags:"flat vector, minimal vector, clean shapes",
+   feature:"几何造型、纯色块、无复杂光影，简洁干净。",
+   topics:"科技科普、信息图、原理示意、IP 图标",
+   prompt:"flat vector illustration, geometric shapes, solid color blocks, minimal shading, clean modern design, 矢量扁平"},
+  {dim:"color", name:"线描白描", tags:"line art, contour drawing, baimiao",
+   feature:"纯线条造型，无填色或仅淡彩，线条精炼。",
+   topics:"器物图谱、人物线稿、连环画、纹样复原",
+   prompt:"Chinese baimiao line art, contour drawing, minimal or light wash, refined line weight, 白描线描"},
+  {dim:"color", name:"复古胶片/噪点", tags:"grain, film texture, retro film, faded color",
+   feature:"颗粒噪点、褪色暖调、老照片质感。",
+   topics:"怀旧年代故事、地方老影像、历史回忆段落",
+   prompt:"retro film texture, film grain, faded warm palette, vintage photograph feel, aged look, 复古胶片"},
+
+  // ===== 题材情绪 =====
+  {dim:"mood", name:"热血少年", tags:"shonen, dynamic action, epic battle",
+   feature:"动感强烈、对比高、画面张力足。",
+   topics:"人物抗争、技艺较量、逆袭成长",
+   prompt:"shonen anime, dynamic action, epic tension, high contrast, energetic composition, 热血少年"},
+  {dim:"mood", name:"治愈日常", tags:"healing, slice of life, warm cozy",
+   feature:"柔和暖光、松弛构图、萌系氛围。",
+   topics:"民间生活、匠人日常、节气饮食、萌宠搭档",
+   prompt:"healing slice of life, warm cozy light, relaxed composition, soft colors, gentle mood, 治愈日常"},
+  {dim:"mood", name:"民俗志怪", tags:"Chinese folklore, supernatural, eerie mist",
+   feature:"幽暗朦胧、祥瑞与诡异并存、东方神秘气息。",
+   topics:"地方传说、精怪故事、祈福辟邪、乡俗禁忌",
+   prompt:"Chinese folklore, supernatural atmosphere, misty eerie mood, oriental mystery, auspicious yet uncanny, 民俗志怪"},
+  {dim:"mood", name:"童话绘本", tags:"picture book, fairy tale, whimsical",
+   feature:"圆润造型、明亮配色、天真想象。",
+   topics:"儿童故事、寓言哲理、亲子科普、启蒙读物",
+   prompt:"fairy tale picture book, rounded shapes, bright palette, whimsical imagination, child-friendly, 童话绘本"},
+  {dim:"mood", name:"悬疑惊悚", tags:"suspense, dark thriller, moody shadows",
+   feature:"低调暗部、冷色调、压迫感构图。",
+   topics:"悬念故事、谜案考据、历史悬闻（注意分寸）",
+   prompt:"suspense thriller, moody shadows, low-key dark palette, tense framing, cold tones, 悬疑惊悚"},
+  {dim:"mood", name:"武侠仙侠", tags:"wuxia, xianxia, flowing robes, sword aura",
+   feature:"飘带轻功、云雾剑气、写意江湖。",
+   topics:"典故人物、神话仙真、宗教文化、山水意境",
+   prompt:"wuxia xianxia, flowing robes, cloud mist, sword aura, freehand jianghu mood, 武侠仙侠"},
+  {dim:"mood", name:"历史正剧", tags:"historical drama, period accurate, cinematic",
+   feature:"服化道考究、沉稳色调、纪实构图。",
+   topics:"地方史、人物传记、事件复原、礼仪规制",
+   prompt:"historical drama, period-accurate costume and props, muted steady palette, documentary composition, cinematic, 历史正剧"},
+  {dim:"mood", name:"科幻科技", tags:"sci-fi, futuristic, hologram, tech glow",
+   feature:"冷色光效、几何界面、未来感强。",
+   topics:"科技科普、原理讲解、未来展望、产品概念",
+   prompt:"sci-fi futuristic, holographic interface, cool tech glow, geometric shapes, clean futuristic design, 科幻科技"},
+  {dim:"mood", name:"励志成长", tags:"inspirational, coming-of-age, uplifting",
+   feature:"由暗到明、向上构图、眼神有光。",
+   topics:"人物奋斗、学艺成才、匠人坚持、求学叙事",
+   prompt:"inspirational coming-of-age, light emerging from shadow, upward composition, hopeful eye light, uplifting mood, 励志成长"},
+  {dim:"mood", name:"爱情言情", tags:"romance, soft focus, tender",
+   feature:"柔焦、粉暖色调、含蓄表情。",
+   topics:"情感典故、才子佳人、民间爱情传说",
+   prompt:"romance illustration, soft focus, pink-warm tones, tender expression, delicate atmosphere, 爱情言情"},
+  {dim:"mood", name:"萌宠拟人", tags:"cute anthropomorphic animal, mascot",
+   feature:"圆钝比例、表情拟人、软萌配色。",
+   topics:"科普 IP 形象、节气生肖、神兽萌化、品牌代言",
+   prompt:"cute anthropomorphic animal mascot, rounded proportions, personified expression, soft pastel palette, 萌宠拟人"},
+  {dim:"mood", name:"儿童低幼", tags:"toddler-friendly, bright simple shapes",
+   feature:"大色块、粗轮廓、造型简单易懂。",
+   topics:"低龄启蒙、安全知识、习惯养成、童谣配画",
+   prompt:"toddler-friendly illustration, large color blocks, thick outlines, simple shapes, bright cheerful palette, 儿童低幼"},
+
+  // ===== 质感锚点 =====
+  {dim:"anchor", name:"皮克斯/迪士尼", tags:"Pixar / Disney reference",
+   feature:"3D 写实卡通、大眼萌系、暖光家庭感。",
+   topics:"合家欢叙事、拟人角色、温暖成长故事",
+   prompt:"Pixar Disney style, 3D cartoon, expressive big eyes, warm family lighting, polished render, 皮克斯迪士尼锚点"},
+  {dim:"anchor", name:"吉卜力/宫崎骏", tags:"Ghibli, Miyazaki reference",
+   feature:"2D 手绘自然、治愈背景、生活质感浓郁。",
+   topics:"自然空镜、日常温情、乡间风物、治愈系选题",
+   prompt:"Ghibli Miyazaki style, 2D hand-drawn, lush nature background, everyday life texture, warm nostalgic mood, 吉卜力锚点"},
+  {dim:"anchor", name:"新海诚", tags:"Makoto Shinkai reference",
+   feature:"高饱和天空、光影通透、唯美青春感。",
+   topics:"青春情感、城市与自然交汇、唯美空镜",
+   prompt:"Makoto Shinkai style, vivid sky, luminous transparent light, beautiful youth, detailed clouds, 新海诚锚点"},
+  {dim:"anchor", name:"平行宇宙美漫", tags:"Spider-Verse comic reference",
+   feature:"美漫加波普网点、分屏动感、撞色拼贴。",
+   topics:"爽感动作、多线叙事、潮流视觉短剧",
+   prompt:"Spider-Verse style, comic halftone, dynamic split panels, bold contrasting colors, pop collage, 平行宇宙锚点"},
+  {dim:"anchor", name:"中国奇谭", tags:"Chinese Folklore Animated Tales",
+   feature:"国志怪加水墨/剪纸/复古多媒介混搭。",
+   topics:"东方志怪、民间异闻、多风格混搭短片",
+   prompt:"Chinese folklore anthology style, ink and paper-cut mixed media, oriental uncanny charm, varied handcrafted look, 中国奇谭锚点"},
+  {dim:"anchor", name:"长安三万里/哪吒", tags:"Chinese 3D donghua blockbuster",
+   feature:"3D 国漫电影、东方人物与史诗光影。",
+   topics:"史诗人物、神话改编、大场面历史叙事",
+   prompt:"Chinese 3D donghua blockbuster, epic oriental characters, cinematic volumetric light, heroic scale, 国漫大片锚点"},
+  {dim:"anchor", name:"水墨山海", tags:"Mountain and Sea Classics, ink mythology",
+   feature:"青绿山水、神兽白描、写意神话。",
+   topics:"神话神兽、上古风物、祥瑞形象设计",
+   prompt:"Shanhaijing mythology, blue-green landscape, mythical creature line art, freehand ink mythology, 水墨山海锚点"}
+];
+
+const REF = [
+  {topic:"地方史 / 历史人物正片", pri:"3D 国漫电影风 + 历史正剧 + 油画/半厚涂", alt:"二维国漫连环画 + 白描"},
+  {topic:"民间传说 / 精怪故事", pri:"国漫二维 + 民俗志怪 + 水墨/水彩", alt:"美漫爽感镜头 + 悬疑氛围"},
+  {topic:"非遗工艺 / 匠人记录", pri:"3D 写实动画 + 治愈日常 + 半厚涂", alt:"二维手绘 + 白描 + 马克笔图解"},
+  {topic:"神话祥瑞（龙凤神兽）", pri:"工笔重彩 + 武侠仙侠 + 国风平涂", alt:"水墨写意 + 厚涂封面"},
+  {topic:"节气民俗 / 节庆礼俗", pri:"年画/国潮平涂 + 童话绘本 + 暖色调", alt:"黏土定格 + 萌宠拟人"},
+  {topic:"诗词意境 / 山水空镜", pri:"水墨写意 + 水彩 + 留白构图", alt:"青绿工笔 + 复古胶片"},
+  {topic:"科技科普 / 原理讲解", pri:"矢量扁平 + 科幻科技 + 干净光影", alt:"像素风 + 马克笔步骤图"},
+  {topic:"萌系 IP / 拟人讲解", pri:"3D 卡通 + 萌宠拟人 + 治愈日常", alt:"韩漫唯美 + 粉彩质感"},
+  {topic:"情感典故 / 才子佳人", pri:"韩漫唯美厚涂 + 半厚涂 + 柔焦", alt:"工笔仕女 + 水彩"},
+  {topic:"爽感短剧 / 逆袭叙事", pri:"美漫超级英雄 + 热血少年 + 厚涂", alt:"3D 国漫 + 动态分镜"}
+];
+
+let activeDim = "all";
+let query = "";
+
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+const empty = document.getElementById("empty");
+const chipsBox = document.getElementById("chips");
+
+function esc(s){return s.replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+
+function renderChips(){
+  chipsBox.innerHTML = DIMS.map(d=>`<button class="chip ${d.key===activeDim?"active":""}" data-dim="${d.key}">${d.label}</button>`).join("");
+  chipsBox.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    activeDim=b.dataset.dim; renderChips(); render();
+  }));
+}
+
+function match(item){
+  if(activeDim!=="all" && item.dim!==activeDim) return false;
+  if(!query) return true;
+  const hay=(item.name+" "+item.tags+" "+item.feature+" "+item.topics).toLowerCase();
+  return query.split(/\s+/).every(w=>hay.includes(w.toLowerCase()));
+}
+
+function render(){
+  const list=RAW.filter(match);
+  count.textContent=`共 ${list.length} 种风格`;
+  empty.style.display=list.length?"none":"block";
+  grid.innerHTML=list.map((it,i)=>`
+    <div class="card">
+      <div class="card-head">
+        <span class="dim d-${it.dim}">${DIMS.find(d=>d.key===it.dim).label}</span>
+        <h3>${esc(it.name)}</h3>
+      </div>
+      <div class="tags">${esc(it.tags)}</div>
+      <div class="feature">${esc(it.feature)}</div>
+      <div class="topics"><b>适配选题：</b>${esc(it.topics)}</div>
+      <div class="prompt">
+        <code>${esc(it.prompt)}</code>
+        <button class="copy" data-copy="p-${i}" title="复制提示词" aria-label="复制提示词">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>`).join("");
+  grid.querySelectorAll(".copy").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const k=btn.dataset.copy;
+      let text;
+      if(k==="negText"){text=document.getElementById("negText").textContent}
+      else{text=list[Number(k.slice(2))].prompt}
+      copyText(text);
+    });
+  });
+}
+
+function renderRef(){
+  document.getElementById("refBody").innerHTML=REF.map(r=>`
+    <tr><td>${esc(r.topic)}</td><td class="pri">${esc(r.pri)}</td><td class="alt">${esc(r.alt)}</td></tr>`).join("");
+}
+
+function copyText(text){
+  const done=()=>toast("提示词已复制");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else{fallbackCopy(text,done)}
+}
+function fallbackCopy(text,cb){
+  const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");cb()}catch(e){toast("复制失败，请手动选择复制")}
+  document.body.removeChild(ta);
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1600);
+}
+
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim();render()});
+document.querySelector('[data-copy="negText"]').addEventListener("click",()=>copyText(document.getElementById("negText").textContent));
+
+renderChips();render();renderRef();
+</script>
+</body>
+</html>
