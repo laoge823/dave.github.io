@@ -1,7 +1,7 @@
 ---
 title: 欧洲人，你们该觉醒了
 date: 2026-12-31 17:42:00
-cover: /dave.github.io/images/europe-awaken.jpg
+cover: /images/europe-awaken.jpg
 categories:
   - 随感
 tags:
