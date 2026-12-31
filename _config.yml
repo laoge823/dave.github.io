@@ -89,3 +89,14 @@ theme: landscape
 # Deployment
 ## 站点由 GitHub Actions 构建后发布，此处无需配置 deploy
 deploy: []
+
+# 分类/专栏归档
+category_generator:
+  enable: true
+  per_page: 10
+  order_by: -date
+
+tag_generator:
+  enable: true
+  per_page: 20
+  order_by: -date

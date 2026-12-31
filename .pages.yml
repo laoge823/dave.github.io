@@ -4,7 +4,7 @@
 # 配置仓库：laoge823/dave.github.io  分支：source
 # ============================================================
 
-# 图片上传位置（Hexo 会把 source/images 原样复制到站点根目录）
+# 图片与视频上传位置（Hexo 会把 source/images 原样复制到站点根目录）
 media:
   input: source/images
   output: /images
@@ -18,7 +18,7 @@ content:
     filename:
       template: '{year}-{month}-{day}-{fields.slug}.md'
     view:
-      fields: [title, date, tags]
+      fields: [title, date, categories, tags]
       default:
         sort: date
         order: desc
@@ -32,7 +32,7 @@ content:
         label: URL 标识
         type: string
         required: true
-        description: 英文或拼音，只能用小写字母、数字和短横线，例如 my-first-post。它决定文章网址。
+        description: 英文或拼音，只能用小写字母、数字和短横线，例如 my-first-post。它决定文章网址，发布后不要改。
 
       - name: date
         label: 发布日期
@@ -42,18 +42,38 @@ content:
           time: true
           format: 'yyyy-MM-dd HH:mm:ss'
 
+      - name: categories
+        label: 专栏（分类）
+        type: string
+        list: true
+        required: false
+        description: 填专栏名，例如「技术笔记」「生活随笔」「民俗考据」。同名专栏会自动归到一起，形成专栏页。
+        options:
+          values:
+            - 技术笔记
+            - 生活随笔
+            - 民俗考据
+            - 视频创作
+            - 随笔
+
       - name: tags
         label: 标签
         type: string
         list: true
         required: false
-        description: 多个标签用回车分隔
+        description: 多个标签用回车分隔，用于标签云和聚合页
 
-      - name: categories
-        label: 分类
-        type: string
-        list: true
+      - name: cover
+        label: 封面图
+        type: image
         required: false
+        description: 可选。填了会在文章列表显示缩略图。建议 16:9，宽 800px 以上。
+
+      - name: video
+        label: 视频链接
+        type: string
+        required: false
+        description: 可选。B站填 BV 号或完整链接；也可填 mp4 直链。填了会在正文开头自动插入播放器。
 
       - name: layout
         label: 布局
@@ -73,7 +93,7 @@ content:
     type: collection
     path: source
     filename:
-      template: '{fields.slug}.md'
+      template: '{fields.slug}/index.md'
     view:
       fields: [title, layout]
     fields:
