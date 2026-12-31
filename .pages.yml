@@ -1,0 +1,106 @@
+# ============================================================
+# 老歌的博客 · 后台配置（Pages CMS）
+# 后台入口：https://app.pagescms.org
+# 配置仓库：laoge823/dave.github.io  分支：source
+# ============================================================
+
+# 图片上传位置（Hexo 会把 source/images 原样复制到站点根目录）
+media:
+  input: source/images
+  output: /images
+
+content:
+  # ---------- 文章 ----------
+  - name: posts
+    label: 文章
+    type: collection
+    path: source/_posts
+    filename:
+      template: '{year}-{month}-{day}-{fields.slug}.md'
+    view:
+      fields: [title, date, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+
+      - name: slug
+        label: URL 标识
+        type: string
+        required: true
+        description: 英文或拼音，只能用小写字母、数字和短横线，例如 my-first-post。它决定文章网址。
+
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+        options:
+          time: true
+          format: 'yyyy-MM-dd HH:mm:ss'
+
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+        required: false
+        description: 多个标签用回车分隔
+
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+        required: false
+
+      - name: layout
+        label: 布局
+        type: string
+        hidden: true
+        default: post
+
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          format: markdown
+
+  # ---------- 独立页面 ----------
+  - name: pages
+    label: 独立页面
+    type: collection
+    path: source
+    filename:
+      template: '{fields.slug}.md'
+    view:
+      fields: [title, layout]
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+
+      - name: slug
+        label: URL 标识
+        type: string
+        required: true
+        description: 英文，例如 about，会生成 /about/ 页面
+
+      - name: layout
+        label: 布局
+        type: string
+        hidden: true
+        default: page
+
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          format: markdown
+
+# 保存时的提交信息
+settings:
+  commit:
+    message: '后台编辑：{path}'
