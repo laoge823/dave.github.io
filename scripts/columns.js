@@ -32,7 +32,16 @@ const COLUMNS = [
     slug: 'xuexi',
     name: '学习',
     desc: '技术笔记，踩过的坑与通了的思路。',
-    icon: 'fas fa-graduation-cap'
+    icon: 'fas fa-graduation-cap',
+    // 固定条目：独立 HTML 页面不会走文章分类，手动挂进栏目
+    pins: [
+      {
+        title: 'AI 动漫风格选型手册',
+        path: 'manual/',
+        desc: '主流 AI 动漫画风的横向对比与选型参考',
+        date: '2026-12-31'
+      }
+    ]
   }
 ];
 
@@ -54,26 +63,30 @@ function fmtDate(date) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-function buildList(posts, root) {
-  if (!posts.length) return '';
+function buildList(posts, root, pins) {
+  const pinItems = (pins || []).map(pin => `<li class="column-item">
+  <a class="column-item__title" href="${root + pin.path}">${esc(pin.title)}</a>
+  <div class="column-item__meta"><time>${esc(pin.date)}</time><span class="column-item__cat">专页</span></div>
+</li>`);
 
-  const items = posts
-    .map(post => {
-      const title = esc(post.title || '(无标题)');
-      const href = root + String(post.path).replace(/^\//, '');
-      const date = fmtDate(post.date);
-      const cats = (post.categories ? post.categories.toArray() : [])
-        .map(c => `<span class="column-item__cat">${esc(c.name)}</span>`)
-        .join('');
+  const postItems = posts.map(post => {
+    const title = esc(post.title || '(无标题)');
+    const href = root + String(post.path).replace(/^\//, '');
+    const date = fmtDate(post.date);
+    const cats = (post.categories ? post.categories.toArray() : [])
+      .map(c => `<span class="column-item__cat">${esc(c.name)}</span>`)
+      .join('');
 
-      return `<li class="column-item">
+    return `<li class="column-item">
   <a class="column-item__title" href="${href}">${title}</a>
   <div class="column-item__meta"><time>${date}</time>${cats}</div>
 </li>`;
-    })
-    .join('\n');
+  });
 
-  return `<ul class="column-list">\n${items}\n</ul>`;
+  const items = pinItems.concat(postItems);
+  if (!items.length) return '';
+
+  return `<ul class="column-list">\n${items.join('\n')}\n</ul>`;
 }
 
 function buildEmpty(col, root) {
@@ -94,9 +107,13 @@ hexo.extend.generator.register('columns', function (locals) {
       return cats.some(c => c.name === col.name);
     });
 
-    const body = posts.length ? buildList(posts, root) : buildEmpty(col, root);
-    const count = posts.length
-      ? `<p class="column-count">共 ${posts.length} 篇</p>`
+    const pins = col.pins || [];
+    const body = posts.length || pins.length
+      ? buildList(posts, root, pins)
+      : buildEmpty(col, root);
+    const total = posts.length + pins.length;
+    const count = total
+      ? `<p class="column-count">共 ${total} 项</p>`
       : '';
 
     return {
