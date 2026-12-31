@@ -12,9 +12,10 @@ nav:
 
 menu:
   Home: / || fas fa-home
-  专栏: /categories/ || fas fa-folder-open
-  标签: /tags/ || fas fa-tags
-  归档: /archives/ || fas fa-archive
+  随感: /suigan/ || fas fa-feather-alt
+  菁华: /jinghua/ || fas fa-bookmark
+  视听: /shiting/ || fas fa-photo-video
+  学习: /xuexi/ || fas fa-graduation-cap
   风格手册: /manual/ || fas fa-palette
 
 # ---------- 代码块 ----------
@@ -280,5 +281,5 @@ enter_transitions: true
 # ---------- 自定义样式注入 ----------
 inject:
   head:
-    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=2">
+    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=3">
   bottom:

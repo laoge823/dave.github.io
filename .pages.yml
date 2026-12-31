@@ -59,18 +59,17 @@ content:
           format: 'yyyy-MM-dd HH:mm:ss'
 
       - name: categories
-        label: 专栏（分类）
+        label: 栏目
         type: string
         list: true
-        required: false
-        description: 填专栏名，例如「技术笔记」「生活随笔」「民俗考据」。同名专栏会自动归到一起，形成专栏页。
+        required: true
+        description: 只能选这四个栏目之一。选定后文章会自动出现在对应的栏目页。
         options:
           values:
-            - 技术笔记
-            - 生活随笔
-            - 民俗考据
-            - 视频创作
-            - 随笔
+            - 随感
+            - 菁华
+            - 视听
+            - 学习
 
       - name: tags
         label: 标签

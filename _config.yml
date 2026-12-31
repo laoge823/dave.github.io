@@ -64,6 +64,10 @@ index_generator:
 # Category & Tag
 default_category: uncategorized
 category_map:
+  随感: suigan
+  菁华: jinghua
+  视听: shiting
+  学习: xuexi
 tag_map:
 
 # Metadata elements
