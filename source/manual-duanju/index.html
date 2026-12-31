@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 短剧电影风格选型手册</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F5D50'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23FFFDF9' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23FFFDF9'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#F2EEE7; --card:#FFFDF9; --ink:#232724; --muted:#6B6257;
+    --cinnabar:#A8442C; --indigo:#2F5D62; --brown:#8A6A4A; --line:#D9CFBF; --soft:#EAE2D4;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ===== 头部 ===== */
+  header.top{padding:40px 0 22px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--brown);margin-bottom:10px}
+  h1{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:.04em}
+  .sub{margin-top:10px;color:var(--muted);max-width:680px;font-size:14.5px}
+  .negbox{margin-top:18px;background:var(--soft);border:1px dashed var(--brown);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .negbox .lbl{font-family:var(--serif);color:var(--cinnabar);white-space:nowrap;padding-top:2px}
+  .negbox code{flex:1;min-width:240px;font-size:13px;color:var(--ink);word-break:break-all}
+
+  /* ===== 工具栏 ===== */
+  .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:22px 0 18px}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-family:var(--sans);font-size:16px;color:var(--ink)}
+  .search input:focus{outline:none;border-color:var(--indigo)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:var(--sans)}
+  .chip.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+  /* ===== 卡片网格 ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .dim{font-size:11.5px;letter-spacing:.08em;color:#fff;background:var(--indigo);border-radius:6px;padding:3px 8px;white-space:nowrap}
+  .dim.d-lens{background:var(--brown)}
+  .dim.d-tone{background:var(--indigo)}
+  .dim.d-director{background:var(--cinnabar)}
+  .dim.d-genre{background:#5C6B4A}
+  .dim.d-texture{background:#7A5C7A}
+  .dim.d-rhythm{background:#4A5A7A}
+  .card h3{font-family:var(--serif);font-size:18px;font-weight:700}
+  .tags{font-size:12.5px;color:var(--brown);word-break:break-all}
+  .feature{font-size:13.5px;color:var(--ink)}
+  .topics{font-size:13px;color:var(--muted)}
+  .topics b{color:var(--ink);font-weight:600}
+  .prompt{margin-top:auto;background:var(--soft);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+  .prompt code{flex:1;font-size:12.5px;line-height:1.6;color:var(--ink);word-break:break-all;font-family:ui-monospace,"Consolas",monospace}
+  .copy{border:1px solid var(--line);background:var(--card);border-radius:8px;width:34px;height:34px;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .copy svg{width:16px;height:16px;stroke:var(--indigo)}
+  .copy:hover{background:var(--indigo)}
+  .copy:hover svg{stroke:#fff}
+  .count{font-size:13px;color:var(--muted);padding:4px 0 14px}
+  .empty{padding:50px 0;text-align:center;color:var(--muted)}
+
+  /* ===== 速查表 ===== */
+  section.ref{padding:26px 0 40px}
+  section.ref h2{font-family:var(--serif);font-size:23px;margin-bottom:6px}
+  section.ref .rsub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  col.c-topic{width:22%} col.c-pri{width:44%} col.c-alt{width:34%}
+  th,td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top;text-align:left}
+  th{font-family:var(--serif);background:var(--soft);color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.pri{color:var(--indigo)}
+  td.alt{color:var(--muted)}
+
+  /* ===== 公式 ===== */
+  .formula{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .formula h2{font-family:var(--serif);font-size:20px;margin-bottom:12px}
+  .formula p{font-size:14px;color:var(--ink)}
+  .formula .fline{margin-top:12px;background:var(--soft);border-radius:10px;padding:13px 15px;font-size:13px;word-break:break-all}
+  .formula .fline code{font-family:ui-monospace,"Consolas",monospace}
+
+  /* ===== toast ===== */
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+  #toast.show{opacity:.95}
+
+  @media (max-width:640px){
+    h1{font-size:25px}
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:0 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">AIGC 量产选型 · 短剧 / 电影镜头与叙事风格对照</div>
+    <h1>AI 短剧电影风格选型手册</h1>
+    <p class="sub">按镜头形态、影调色彩、导演锚点、题材类型、质感年代、节奏叙事六个维度穷举可被 AI 视频识别的真人实拍电影感风格；每条附视觉特征、适配选题与可直接复制的提示词标签。</p>
+    <div class="negbox">
+      <span class="lbl">通用负面词</span>
+      <code id="negText">面部畸形, 五官错位, 现代穿帮物品, 文字乱码, 多余肢体, 镜头畸变, 过曝死白, 噪点脏污, 低分辨率, 水印, 美颜过度塑料感, 道具服装穿帮</code>
+      <button class="copy" data-copy="negText" title="复制通用负面词" aria-label="复制通用负面词">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="搜索风格名、标签、选题关键词…">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有匹配的风格，换个关键词试试。</div>
+
+  <section class="ref">
+    <h2>选题速查：直接按题材选风格</h2>
+    <p class="rsub">面向传统文化、民俗传说、工艺科普、历史人物、神话祥瑞、节气乡愁等量产方向，首选与备选对照。</p>
+    <div class="tablewrap">
+      <table>
+        <colgroup><col class="c-topic"><col class="c-pri"><col class="c-alt"></colgroup>
+        <thead><tr><th>选题类型</th><th>首选风格组合</th><th>备选</th></tr></thead>
+        <tbody id="refBody"></tbody>
+      </table>
+    </div>
+
+    <div class="formula">
+      <h2>提示词组合公式</h2>
+      <p>AI 影视风格由六个维度叠加，写提示词时各取一项，再补光影与机位即可。</p>
+      <div class="fline"><code>画幅镜头 + 影调色彩 + 导演锚点 + 题材类型 + 质感年代 + 节奏叙事 + 光影机位</code></div>
+      <div class="fline"><code>示例：cinematic 2.39:1 widescreen, warm amber nostalgic tone, restrained life-story direction, historical period drama, 35mm film grain, slow emotional cut, soft side light, medium close-up —— 院线宽银幕，暖调怀旧，生活流克制，历史正剧，胶片颗粒</code></div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const DIMS = [
+  {key:"all", label:"全部"},
+  {key:"lens", label:"镜头形态"},
+  {key:"tone", label:"影调色彩"},
+  {key:"director", label:"导演锚点"},
+  {key:"genre", label:"题材类型"},
+  {key:"texture", label:"质感年代"},
+  {key:"rhythm", label:"节奏叙事"}
+];
+
+const RAW = [
+  // ===== 镜头形态 =====
+  {dim:"lens", name:"院线宽银幕电影感", tags:"2.39:1 anamorphic, widescreen, shallow depth of field",
+   feature:"变形宽银幕比例，浅景深，电影镜头光学光晕，画面厚重有规模感。",
+   topics:"历史正片、史诗场面、人物传记、片头主视觉",
+   prompt:"cinematic 2.39:1 anamorphic widescreen, shallow depth of field, film lens flare, volumetric light, epic composition, 院线宽银幕电影感"},
+  {dim:"lens", name:"竖屏短剧特写", tags:"9:16 vertical, close-up, tight framing, short drama",
+   feature:"竖屏近景与怼脸构图，强情绪占据画面，适配手机端快节奏观看。",
+   topics:"逆袭爽剧、情感冲突、对白反应、角色出场",
+   prompt:"9:16 vertical short drama, tight close-up, face filling frame, high emotional expression, fast cutting, 竖屏短剧特写"},
+  {dim:"lens", name:"手持纪实跟拍", tags:"handheld, documentary, natural light, verité",
+   feature:"轻微手持晃动，自然光，临场跟随感，粗粝真实。",
+   topics:"匠人记录、市井生活、田野调查、现实题材",
+   prompt:"handheld documentary footage, natural available light, verité realism, subtle camera shake, candid framing, 手持纪实跟拍"},
+  {dim:"lens", name:"广告微电影布光", tags:"commercial lighting, clean beauty light, studio setup",
+   feature:"棚拍柔光与精致布光，高光洁净，材质细腻，高级商业感。",
+   topics:"产品讲解、品牌形象、器物展示、精致人物特写",
+   prompt:"commercial micro-film lighting, soft beauty light, clean highlights, polished materials, studio setup, elegant frame, 广告微电影布光"},
+  {dim:"lens", name:"MV 意境抒情", tags:"music video, slow motion, poetic empty shot, mood",
+   feature:"升格慢镜头与情绪化空镜，色调统一，重氛围轻叙事。",
+   topics:"诗词意境、山水空镜、情绪过渡、章节片头片尾",
+   prompt:"music video aesthetic, slow motion, poetic landscape empty shot, unified color grade, dreamy mood, MV 意境抒情"},
+  {dim:"lens", name:"长镜头一镜到底", tags:"long take, one shot, continuous tracking",
+   feature:"跟随调度连贯不切，空间与动线完整，沉浸感强。",
+   topics:"场景交代、群像调度、工坊/街巷完整动线",
+   prompt:"long take, one continuous shot, smooth tracking camera, spatial continuity, immersive scene, 一镜到底长镜头"},
+  {dim:"lens", name:"监控/低机位视角", tags:"CCTV angle, low angle, fixed wide lens, surveillance",
+   feature:"固定机位或低机位广角，画面略显粗糙，旁观窥视感。",
+   topics:"悬疑场景、现场还原、时空对照、氛围铺垫",
+   prompt:"CCTV surveillance angle, fixed wide lens, low camera position, slightly grainy footage, observational perspective, 监控低机位视角"},
+  {dim:"lens", name:"航拍/大全景", tags:"aerial shot, wide establishing shot, epic scale",
+   feature:"高空俯瞰或开阔大全景，交代环境与规模，气势开阔。",
+   topics:"山水风光、古建村落、宏大历史场面、地域介绍",
+   prompt:"aerial wide establishing shot, vast landscape, epic scale, sweeping camera move, grand vista, 航拍大全景"},
+
+  // ===== 影调色彩 =====
+  {dim:"tone", name:"暖调怀旧", tags:"warm amber, sepia, low saturation, nostalgic",
+   feature:"琥珀暖黄打底，低饱和，年代温情与回忆感。",
+   topics:"乡愁记忆、年代故事、亲情段落、老物件",
+   prompt:"warm amber nostalgic grade, sepia tones, low saturation, soft golden hour light, memory mood, 暖调怀旧"},
+  {dim:"tone", name:"冷调悬疑", tags:"cold teal-grey, high contrast, oppressive, suspense",
+   feature:"青灰蓝绿色调，高对比，暗部压抑，紧绷氛围。",
+   topics:"悬疑探案、志怪惊悚、冲突对峙、冷硬叙事",
+   prompt:"cold teal-grey suspense grade, high contrast, deep shadows, oppressive mood, tense atmosphere, 冷调悬疑"},
+  {dim:"tone", name:"高饱和复古港风", tags:"vintage Hong Kong, saturated neon, 90s color",
+   feature:"浓艳撞色，霓虹与暖黄交织，90 年代港片质感。",
+   topics:"都市江湖、年代夜店、市井烟火、情绪浓烈段落",
+   prompt:"vintage Hong Kong film grade, saturated bold colors, neon and warm yellow, 90s cinematic look, 高饱和复古港风"},
+  {dim:"tone", name:"莫兰迪低饱和", tags:"muted morandi, soft grey, low chroma, elegant",
+   feature:"高级灰与柔和低彩，温润文艺，不抢画面。",
+   topics:"文艺人物、生活质感、雅致器物、情感独白",
+   prompt:"muted morandi color grade, soft grey tones, low chroma, refined understated palette, elegant mood, 莫兰迪低饱和"},
+  {dim:"tone", name:"黑金商务", tags:"black and gold, luxury, corporate, prestige",
+   feature:"深黑底色配鎏金高光，权势与精致商务感。",
+   topics:"商战职场、人物励志、品牌高端形象、器物珍品",
+   prompt:"black and gold luxury grade, deep black background, gilded highlights, corporate prestige, polished mood, 黑金商务"},
+  {dim:"tone", name:"国风青绿", tags:"Chinese blue-green, ink mineral, oriental elegant",
+   feature:"青绿墨色与矿物色，东方雅致，古典山水气质。",
+   topics:"神话仙境、传统山水、古风人物、祥瑞神兽",
+   prompt:"Chinese blue-green palette, mineral pigment tones, oriental elegant ink wash, classical landscape mood, 国风青绿"},
+  {dim:"tone", name:"日系清新通透", tags:"bright airy, pastel pink-blue, Japanese freshness",
+   feature:"高明度浅粉浅蓝，通透干净，明亮松弛。",
+   topics:"治愈日常、青春生活、田园风物、萌系片段",
+   prompt:"bright airy Japanese grade, pastel pink and blue, transparent clean light, fresh relaxed mood, 日系清新通透"},
+  {dim:"tone", name:"赛博霓虹", tags:"cyberpunk neon, magenta cyan orange, high contrast",
+   feature:"青紫橙霓虹撞色，高对比，未来都市光效。",
+   topics:"科幻未来、科技概念、潮流视觉、末世场景",
+   prompt:"cyberpunk neon grade, magenta cyan orange contrast, glowing neon signs, futuristic high-tech mood, 赛博霓虹"},
+  {dim:"tone", name:"黑白高反差", tags:"black and white, high contrast, film grain",
+   feature:"去色黑白，明暗反差强烈，厚重纪实与象征感。",
+   topics:"历史回忆、人物剪影、哲理段落、志怪氛围",
+   prompt:"black and white high contrast grade, strong chiaroscuro, film grain, timeless documentary feel, 黑白高反差"},
+  {dim:"tone", name:"复古褪色胶片", tags:"faded film, light leak, grain, vintage fade",
+   feature:"褪色偏色与漏光颗粒，旧时光记忆质感。",
+   topics:"年代怀旧、地方老影像、回忆闪回、乡愁片段",
+   prompt:"faded vintage film grade, light leak, grain, washed-out colors, nostalgic old-footage feel, 复古褪色胶片"},
+
+  // ===== 导演锚点 =====
+  {dim:"director", name:"张艺谋式东方大片", tags:"Zhang Yimou style, bold color, ceremonial composition",
+   feature:"浓墨重彩，仪式感对称构图，红黄绿高饱和，东方仪式美学。",
+   topics:"大典场面、神话改编、节庆礼仪、史诗群像",
+   prompt:"Zhang Yimou style, bold saturated color, ceremonial symmetrical composition, large-scale ritual scene, oriental grandeur, 张艺谋式东方大片"},
+  {dim:"director", name:"王家卫式都市暧昧", tags:"Wong Kar-wai, slow shutter, neon night, voiceover",
+   feature:"慢门拖影、霓虹夜色、暖黄抽帧，配内心独白，暧昧怅惘。",
+   topics:"情感典故、都市往事、遗憾情绪、城市夜景",
+   prompt:"Wong Kar-wai style, slow shutter smear, neon night, warm yellow step-printing, melancholic voiceover mood, 王家卫式都市暧昧"},
+  {dim:"director", name:"李安式生活流克制", tags:"Ang Lee, natural light, restrained, warm stillness",
+   feature:"自然光与中景构图，情绪克制留白，温润细腻。",
+   topics:"家庭亲情、人物成长、内敛情感、日常叙事",
+   prompt:"Ang Lee style, natural light, restrained emotion, quiet middle shots, warm subtle stillness, 李安式生活流克制"},
+  {dim:"director", name:"诺兰式写实宏大", tags:"Nolan, IMAX, cold hard scale, epic realism",
+   feature:"IMAX 冷硬质感，高对比，宏大叙事与真实物理感。",
+   topics:"历史大事、战争场面、史诗人物、宏大工程",
+   prompt:"Nolan style, IMAX scale, cold hard realism, high contrast, epic factual weight, 诺兰式写实宏大"},
+  {dim:"director", name:"韦斯·安德森对称童话", tags:"Wes Anderson, symmetry, pastel flat, diorama",
+   feature:"严格对称构图，平涂高饱和色，精致布景与玩偶般调度。",
+   topics:"童话寓言、明快群像、精致场景、趣味叙事",
+   prompt:"Wes Anderson style, perfect symmetry, pastel flat color, diorama set, centered whimsical composition, 韦斯安德森式童话"},
+  {dim:"director", name:"是枝裕和式家庭日常", tags:"Kore-eda, soft natural light, everyday detail, gentle",
+   feature:"柔光自然光，生活细节捕捉，温吞克制的家庭温情。",
+   topics:"亲情家庭、市井日常、匠人生活、治愈片段",
+   prompt:"Kore-eda style, soft natural light, everyday life detail, gentle understated family warmth, 是枝裕和式家庭日常"},
+  {dim:"director", name:"贾樟柯式县城纪实", tags:"Jia Zhangke, grey handheld, dialect, small-town realism",
+   feature:"灰调手持，方言市井，粗粝真实的县城生活质感。",
+   topics:"地方市井、时代变迁、小人物故事、乡土纪实",
+   prompt:"Jia Zhangke style, grey handheld realism, small-town candid atmosphere, documentary grit, local vernacular mood, 贾樟柯式县城纪实"},
+  {dim:"director", name:"好莱坞商业爽片", tags:"Hollywood blockbuster, heroic shot, punchy action",
+   feature:"明快节奏与英雄镜头，动作利落，商业类型片爽感。",
+   topics:"逆袭励志、英雄人物、动作对抗、爽感短剧",
+   prompt:"Hollywood blockbuster style, heroic framing, punchy action, brisk editing, polished commercial look, 好莱坞商业爽片"},
+  {dim:"director", name:"韩剧唯美浪漫", tags:"K-drama, soft focus, beauty close-up, romance",
+   feature:"柔焦柔光，近景美颜，甜宠浪漫氛围，情绪细腻。",
+   topics:"言情故事、才子佳人、情感桥段、唯美人物",
+   prompt:"K-drama romance style, soft focus glow, beauty close-up, tender romantic mood, gentle pastel lighting, 韩剧唯美浪漫"},
+  {dim:"director", name:"古装史诗正剧", tags:"historical epic drama, solemn, period grandeur",
+   feature:"庙堂厚重，肃穆构图，服化道考究，历史分量感。",
+   topics:"历史正剧、权谋叙事、贵族场面、礼制仪式",
+   prompt:"historical epic drama, solemn composition, period-accurate grandeur, dignified palette, cinematic heritage look, 古装史诗正剧"},
+
+  // ===== 题材类型 =====
+  {dim:"genre", name:"古装权谋/历史正剧", tags:"court intrigue, historical drama, solemn",
+   feature:"肃穆厚重，朝堂博弈，服化道与礼制考究。",
+   topics:"地方史、人物传记、历史事件复原、官绅叙事",
+   prompt:"historical court drama, solemn period setting, intrigue and protocol, dignified cinematic composition, 古装权谋历史正剧"},
+  {dim:"genre", name:"古装仙侠玄幻", tags:"xianxia fantasy, immortal, cloud mist, spell effect",
+   feature:"云雾仙气、飘逸装束、法术光效，唯美空灵。",
+   topics:"神话仙真、宗教文化、神仙典故、世外修行",
+   prompt:"xianxia immortal fantasy, cloud and mist, flowing robes, ethereal spell glow, dreamy celestial setting, 古装仙侠玄幻"},
+  {dim:"genre", name:"民国谍战", tags:"Republican era, espionage, old Shanghai, vintage thriller",
+   feature:"旧上海复古街景，暗调紧张，谍战悬念感。",
+   topics:"民国故事、谍战悬念、旧时代人物、年代风物",
+   prompt:"Republican-era espionage drama, old Shanghai vintage street, dark tense grade, suspenseful atmosphere, 民国谍战"},
+  {dim:"genre", name:"都市甜宠", tags:"romance urban, bright soft light, sweet upbeat",
+   feature:"明亮柔光，暖调轻快，甜而不腻的日常氛围。",
+   topics:"情感故事、青春恋爱、日常相处、轻喜剧桥段",
+   prompt:"urban sweet romance, bright soft light, warm upbeat tone, sweet everyday interaction, 都市甜宠"},
+  {dim:"genre", name:"逆袭复仇爽剧", tags:"revenge comeback, face-slapping, high energy",
+   feature:"快节奏反转，怼脸反应特写，打脸与翻盘镜头密集。",
+   topics:"逆袭叙事、阶层反转、商战反击、短剧钩子",
+   prompt:"revenge comeback drama, fast reversal, close-up reaction, face-slapping beat, high-energy montage, 逆袭复仇爽剧"},
+  {dim:"genre", name:"悬疑刑侦", tags:"detective thriller, shadow, tense, investigation",
+   feature:"冷暗阴影，氛围压抑，节奏紧绷，线索推进。",
+   topics:"谜案考据、悬闻还原、推理片段、氛围铺垫",
+   prompt:"detective thriller, dark shadows, tense atmosphere, investigation clues, moody suspense framing, 悬疑刑侦"},
+  {dim:"genre", name:"家庭伦理亲情", tags:"family drama, emotional, warm home, restrained",
+   feature:"暖黄生活场景，克制煽情，代际关系与日常牵挂。",
+   topics:"亲情乡愁、家庭故事、代际情感、人物归宿",
+   prompt:"family emotional drama, warm home setting, restrained sentiment, generational bonds, intimate domestic scenes, 家庭伦理亲情"},
+  {dim:"genre", name:"民俗志怪/恐怖", tags:"folk horror, superstition, eerie ritual, uncanny",
+   feature:"幽暗暗绿，民俗符号与仪式场景，诡异而有分寸。",
+   topics:"地方传说、精怪异闻、乡俗禁忌、祈福辟邪",
+   prompt:"Chinese folk horror, eerie rituals and symbols, dim green shadow, uncanny folklore mood, restrained unsettling atmosphere, 民俗志怪"},
+  {dim:"genre", name:"商战职场", tags:"corporate business, sharp, office, ambition",
+   feature:"黑金干练，商务场景，人物利落有压迫感。",
+   topics:"职场成长、商业博弈、人物励志、品牌人物",
+   prompt:"corporate business drama, sharp office setting, ambitious characters, polished professional grade, 商战职场"},
+  {dim:"genre", name:"年代怀旧", tags:"period nostalgia, old objects, retro era memory",
+   feature:"暖黄胶片质感，老物件旧街景，旧时光氛围。",
+   topics:"时代变迁、乡土记忆、父辈故事、旧物记录",
+   prompt:"period nostalgia drama, old street and vintage objects, warm faded film, bygone-era memory, 年代怀旧"},
+  {dim:"genre", name:"乡村田园治愈", tags:"rural pastoral, natural green, slow healing",
+   feature:"自然光绿调，舒缓松弛，田园风物与烟火气。",
+   topics:"乡村生活、节气农事、田园乡愁、治愈日常",
+   prompt:"rural pastoral healing, natural green palette, slow relaxed pace, countryside scenery and rural life, 乡村田园治愈"},
+  {dim:"genre", name:"科幻末世", tags:"sci-fi wasteland, futuristic, tech debris",
+   feature:"冷硬废土，科技残骸与冷光，未来危机感。",
+   topics:"未来展望、科技概念、末世设定、科普想象",
+   prompt:"sci-fi wasteland, cold hard ruins, futuristic debris and tech glow, ominous future mood, 科幻末世"},
+
+  // ===== 质感年代 =====
+  {dim:"texture", name:"4K 院线高清", tags:"4K cinematic clarity, sharp detail, clean finish",
+   feature:"锐度高，材质纹理细腻，画面干净通透。",
+   topics:"正式正片、器物特写、人物形象、主视觉",
+   prompt:"4K cinematic clarity, sharp fine detail, clean polished finish, high resolution render, 4K 院线高清"},
+  {dim:"texture", name:"35mm 胶片颗粒", tags:"35mm film grain, halation, analog texture",
+   feature:"胶片颗粒与光晕，模拟胶片化学质感，电影味足。",
+   topics:"电影感正片、年代段落、抒情镜头、人物特写",
+   prompt:"35mm film grain, halation glow, analog film texture, cinematic analog finish, 35mm 胶片颗粒"},
+  {dim:"texture", name:"DV 老录像", tags:"DV camcorder, low-res, color shift, old tape",
+   feature:"低清晰度与色偏，手持磁带录像质感，年代记忆强。",
+   topics:"回忆闪回、家庭影像、年代对照、旧记录还原",
+   prompt:"DV camcorder footage, low-resolution tape, color shift, nostalgic home-video quality, DV 老录像"},
+  {dim:"texture", name:"柔焦美颜", tags:"soft focus beauty, skin smoothing, idol drama",
+   feature:"磨皮柔光，偶像剧式精致美颜，肤质平滑。",
+   topics:"言情人物、唯美特写、偶像气质角色、情感镜头",
+   prompt:"soft-focus beauty retouch, smooth skin glow, idol-drama gloss, delicate facial rendering, 柔焦美颜"},
+  {dim:"texture", name:"粗粝纪实", tags:"raw realism, skin texture, gritty grain, unpolished",
+   feature:"保留皮肤纹理与颗粒，不加修饰，真实粗粝。",
+   topics:"现实人物、匠人劳作、乡土纪实、群像记录",
+   prompt:"raw documentary realism, visible skin texture, gritty grain, unpolished authentic look, 粗粝纪实"},
+  {dim:"texture", name:"国风写意留白", tags:"Chinese freehand, negative space, ink mood, poetic",
+   feature:"虚实相生，大面积留白，东方写意意境。",
+   topics:"诗词配画、山水空镜、意境片头片尾、禅意段落",
+   prompt:"Chinese freehand poetic composition, generous negative space, ink-and-void mood, oriental lyrical framing, 国风写意留白"},
+
+  // ===== 节奏叙事 =====
+  {dim:"rhythm", name:"强钩子开场", tags:"hook opening, first-second conflict, suspense",
+   feature:"首秒即冲突、悬念或特写，迅速抓住注意力。",
+   topics:"短剧开篇、章节起手、选题引入、冲突前置",
+   prompt:"strong hook opening, immediate conflict or suspense in first second, striking close-up, gripping start, 强钩子开场"},
+  {dim:"rhythm", name:"爽点密集快切", tags:"rapid montage, punch cuts, frequent reversal",
+   feature:"数秒一个反转与反应特写，剪辑密度高，节奏利落。",
+   topics:"逆袭爽剧、动作对抗、情绪高潮、合集混剪",
+   prompt:"rapid punch-cut montage, frequent reversals, reaction close-ups, high-density brisk editing, 爽点密集快切"},
+  {dim:"rhythm", name:"情绪升格慢镜", tags:"slow-motion emotional beat, dramatic hold",
+   feature:"重逢、心动、落泪等关键情绪放慢定格，放大感受。",
+   topics:"情感高潮、人物高光、离别重逢、震撼瞬间",
+   prompt:"slow-motion emotional beat, held dramatic moment, heightened tenderness or impact, 情绪升格慢镜"},
+  {dim:"rhythm", name:"旁白独白推进", tags:"voiceover narration, inner monologue, telling",
+   feature:"画外音或内心 OS 串联叙事，画面配旁白空镜。",
+   topics:"人物故事、知识讲解、诗词诵读、往事追忆",
+   prompt:"voiceover-driven narration, inner monologue over B-roll, reflective telling pace, 旁白独白推进"},
+  {dim:"rhythm", name:"多线反转铺垫", tags:"multi-line setup, foreshadowing, payoff",
+   feature:"信息差与伏笔穿插，前段铺垫、后段回收反转。",
+   topics:"悬念剧情、典故还原、结构性叙事、人物命运",
+   prompt:"multi-line narrative with foreshadowing, setup and payoff, layered suspense, 多线反转铺垫"},
+  {dim:"rhythm", name:"市井群像长对话", tags:"ensemble dialogue, slice-of-life, ambient chatter",
+   feature:"生活化长对话与群像互动，烟火气自然流动。",
+   topics:"市井场景、群像戏、民俗场面、日常互动",
+   prompt:"ensemble slice-of-life dialogue, ambient natural chatter, candid group interaction, 市井群像长对话"}
+];
+
+const REF = [
+  {topic:"地方史 / 历史人物正片", pri:"院线宽银幕 + 古装史诗正剧 + 诺兰/李安锚点 + 4K 高清", alt:"手持纪实 + 黑白高反差 + 胶片颗粒"},
+  {topic:"民间传说 / 志怪故事", pri:"民俗志怪 + 冷调悬疑/国风青绿 + 王家卫氛围", alt:"水墨写意留白 + 黑白高反差"},
+  {topic:"非遗工艺 / 匠人记录", pri:"手持纪实 + 乡村田园 + 是枝裕和 + 粗粝纪实", alt:"广告微电影布光 + 暖调怀旧"},
+  {topic:"神话祥瑞 / 仙侠", pri:"仙侠玄幻 + 国风青绿 + 柔光唯美 + 升格慢镜", alt:"张艺谋东方大片 + 航拍大全景"},
+  {topic:"节气民俗 / 节庆", pri:"年代怀旧 + 暖调怀旧 + 乡村田园 + 日系清新", alt:"韦斯安德森童话 + 柔焦美颜"},
+  {topic:"诗词意境 / 山水空镜", pri:"MV 意境抒情 + 国风青绿 + 长镜头 + 写意留白", alt:"黑白高反差 + 复古褪色胶片"},
+  {topic:"亲情乡愁 / 家庭伦理", pri:"家庭伦理亲情 + 暖调怀旧 + 是枝裕和 + 生活流克制", alt:"李安生活流 + 柔光特写"},
+  {topic:"商战职场 / 人物励志", pri:"黑金商务 + 好莱坞爽片 + 快切 + 4K 高清", alt:"冷调悬疑 + 高对比质感"},
+  {topic:"逆袭爽剧 / 短剧", pri:"竖屏特写 + 爽点密集快切 + 怼脸打脸 + 强钩子开场", alt:"高饱和复古港风 + 英雄镜头"},
+  {topic:"科技 / 未来科普", pri:"赛博霓虹 + 科幻末世 + 商业爽片节奏", alt:"日系清新 + 高清干净画面"}
+];
+
+let activeDim = "all";
+let query = "";
+
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+const empty = document.getElementById("empty");
+const chipsBox = document.getElementById("chips");
+
+function esc(s){return s.replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+
+function renderChips(){
+  chipsBox.innerHTML = DIMS.map(d=>`<button class="chip ${d.key===activeDim?"active":""}" data-dim="${d.key}">${d.label}</button>`).join("");
+  chipsBox.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    activeDim=b.dataset.dim; renderChips(); render();
+  }));
+}
+
+function match(item){
+  if(activeDim!=="all" && item.dim!==activeDim) return false;
+  if(!query) return true;
+  const hay=(item.name+" "+item.tags+" "+item.feature+" "+item.topics).toLowerCase();
+  return query.split(/\s+/).every(w=>hay.includes(w.toLowerCase()));
+}
+
+function render(){
+  const list=RAW.filter(match);
+  count.textContent=`共 ${list.length} 种风格`;
+  empty.style.display=list.length?"none":"block";
+  grid.innerHTML=list.map((it,i)=>`
+    <div class="card">
+      <div class="card-head">
+        <span class="dim d-${it.dim}">${DIMS.find(d=>d.key===it.dim).label}</span>
+        <h3>${esc(it.name)}</h3>
+      </div>
+      <div class="tags">${esc(it.tags)}</div>
+      <div class="feature">${esc(it.feature)}</div>
+      <div class="topics"><b>适配选题：</b>${esc(it.topics)}</div>
+      <div class="prompt">
+        <code>${esc(it.prompt)}</code>
+        <button class="copy" data-copy="p-${i}" title="复制提示词" aria-label="复制提示词">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>`).join("");
+  grid.querySelectorAll(".copy").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const k=btn.dataset.copy;
+      let text;
+      if(k==="negText"){text=document.getElementById("negText").textContent}
+      else{text=list[Number(k.slice(2))].prompt}
+      copyText(text);
+    });
+  });
+}
+
+function renderRef(){
+  document.getElementById("refBody").innerHTML=REF.map(r=>`
+    <tr><td>${esc(r.topic)}</td><td class="pri">${esc(r.pri)}</td><td class="alt">${esc(r.alt)}</td></tr>`).join("");
+}
+
+function copyText(text){
+  const done=()=>toast("提示词已复制");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else{fallbackCopy(text,done)}
+}
+function fallbackCopy(text,cb){
+  const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");cb()}catch(e){toast("复制失败，请手动选择复制")}
+  document.body.removeChild(ta);
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1600);
+}
+
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim();render()});
+document.querySelector('[data-copy="negText"]').addEventListener("click",()=>copyText(document.getElementById("negText").textContent));
+
+renderChips();render();renderRef();
+</script>
+</body>
+</html>

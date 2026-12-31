@@ -40,6 +40,12 @@ const COLUMNS = [
         path: 'manual/',
         desc: '主流 AI 动漫画风的横向对比与选型参考',
         date: '2026-12-31'
+      },
+      {
+        title: 'AI 短剧电影风格选型手册',
+        path: 'manual-duanju/',
+        desc: 'AI 短剧与电影感的风格谱系、镜头语言与选型对照',
+        date: '2026-12-31'
       }
     ]
   }
