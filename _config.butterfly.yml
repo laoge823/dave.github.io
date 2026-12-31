@@ -51,9 +51,9 @@ archive_img: ''
 
 # 封面图：关闭，避免空图占位
 cover:
-  index_enable: false
-  aside_enable: false
-  archives_enable: false
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
   default_cover:
 
 # ---------- 文章元信息 ----------
