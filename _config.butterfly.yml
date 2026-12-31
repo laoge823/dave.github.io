@@ -280,5 +280,5 @@ enter_transitions: true
 # ---------- 自定义样式注入 ----------
 inject:
   head:
-    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=5">
+    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=6">
   bottom:
