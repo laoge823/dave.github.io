@@ -8,3 +8,7 @@ Thumbs.db
 
 # 系统媒体元数据，不该进仓库
 *.miora
+
+# Python 字节码（tools/ 里跑脚本会生成）
+__pycache__/
+*.pyc
