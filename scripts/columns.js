@@ -7,6 +7,9 @@
  * Hexo 自带的分类生成器只为「已有文章」的分类建页面，
  * 空栏目点进去就是 404。这里给每个栏目兜一个页面：
  * 有文章就按时间列出，没文章就显示引导语。
+ *
+ * 另：视听栏目下的「民间传说」是视频专栏，
+ * 视频不走文章系统，直接在这里登记，生成带播放器的卡片列表。
  */
 
 const COLUMNS = [
@@ -51,8 +54,42 @@ const COLUMNS = [
   }
 ];
 
+/**
+ * 子专栏：挂在某个栏目下面，自成列表页。
+ * 视频不走 _posts，直接在这里登记即可。
+ */
+const SUB_COLUMNS = [
+  {
+    slug: 'shiting/minjian',
+    parent: 'shiting',
+    parentName: '视听',
+    name: '民间传说',
+    icon: 'fas fa-scroll',
+    desc: '宜丰「恒白话」系列动画短片，一集一个老故事。',
+    intro:
+      '恒白话是赣西宜丰一带流传的机智人物。乡亲们说他嘴皮子利索、心眼儿活络，' +
+      '碰上不平事总能想出法子周旋，把强势的那方绕进去。这些故事在田头灶边讲了几代人，' +
+      '没有固定的版本，谁讲都带点自己的口气。<br>' +
+      '这里用动画短片把它们一集一集重讲一遍，先从一个三十秒的介绍看起。',
+    items: [
+      {
+        title: '恒白话是谁',
+        subtitle: '三十秒认识这个宜丰老故事里的机灵人',
+        date: '2026-11-16',
+        duration: '00:30',
+        src: 'media/shiting/minjian/hengbaihua-intro.mp4',
+        poster: 'media/shiting/minjian/cover.jpg',
+        desc:
+          '清乾隆年间的赣西，一个清瘦的读书人，月白粗布衫，收拢的折扇。' +
+          '他不做官、不经商，专替乡亲们说话。'
+      }
+    ]
+  }
+];
+
 // 供其他脚本（菜单、后台）复用
 hexo.extend.helper.register('column_list', () => COLUMNS);
+hexo.extend.helper.register('sub_column_list', () => SUB_COLUMNS);
 
 function esc(str) {
   return String(str == null ? '' : str)
@@ -103,24 +140,86 @@ function buildEmpty(col, root) {
 </div>`;
 }
 
+/* ---------- 视频专栏 ---------- */
+
+function buildVideoCard(item, root) {
+  const poster = item.poster ? root + item.poster : '';
+  const src = root + item.src;
+  return `<article class="video-card">
+  <div class="video-card__player">
+    <video class="video-card__video" controls preload="none" playsinline
+      ${poster ? `poster="${esc(poster)}" ` : ''}data-src="${esc(src)}"></video>
+    <button class="video-card__cover" type="button" aria-label="播放《${esc(item.title)}》">
+      ${poster ? `<img src="${esc(poster)}" alt="${esc(item.title)}" loading="lazy" />` : ''}
+      <span class="video-card__play"><i class="fas fa-play"></i></span>
+      ${item.duration ? `<span class="video-card__duration">${esc(item.duration)}</span>` : ''}
+    </button>
+  </div>
+  <div class="video-card__body">
+    <h2 class="video-card__title">${esc(item.title)}</h2>
+    ${item.subtitle ? `<p class="video-card__subtitle">${esc(item.subtitle)}</p>` : ''}
+    ${item.desc ? `<p class="video-card__desc">${esc(item.desc)}</p>` : ''}
+    <div class="video-card__meta">
+      <time>${esc(item.date || '')}</time>
+      ${item.duration ? `<span class="video-card__tag">${esc(item.duration)}</span>` : ''}
+    </div>
+  </div>
+</article>`;
+}
+
+function buildSubColumn(sub, root) {
+  const list = sub.items || [];
+  const cards = list.map(it => buildVideoCard(it, root)).join('\n');
+  const count = list.length ? `<p class="column-count">共 ${list.length} 支视频</p>` : '';
+
+  return `<div class="sub-column">
+  <nav class="sub-column__crumb">
+    <a href="${root}${sub.parent}/">${esc(sub.parentName)}</a>
+    <span class="sub-column__sep">/</span>
+    <span>${esc(sub.name)}</span>
+  </nav>
+  ${sub.intro ? `<div class="sub-column__intro">${sub.intro}</div>` : ''}
+  ${count}
+  <div class="video-grid">${cards}</div>
+</div>`;
+}
+
+function buildSubEntry(sub, root) {
+  const n = (sub.items || []).length;
+  return `<a class="sub-entry" href="${root + sub.slug}/">
+  <span class="sub-entry__icon"><i class="${esc(sub.icon || 'fas fa-folder')}"></i></span>
+  <span class="sub-entry__text">
+    <span class="sub-entry__title">${esc(sub.name)}</span>
+    <span class="sub-entry__desc">${esc(sub.desc)}</span>
+  </span>
+  <span class="sub-entry__count">${n} 支视频</span>
+  <span class="sub-entry__arrow"><i class="fas fa-chevron-right"></i></span>
+</a>`;
+}
+
+/* ---------- 生成器 ---------- */
+
 hexo.extend.generator.register('columns', function (locals) {
   const root = this.config.root || '/';
   const allPosts = locals.posts.sort('-date').toArray();
 
-  return COLUMNS.map(col => {
+  const pages = COLUMNS.map(col => {
     const posts = allPosts.filter(post => {
       const cats = post.categories ? post.categories.toArray() : [];
       return cats.some(c => c.name === col.name);
     });
 
-    const pins = col.pins || [];
-    const body = posts.length || pins.length
-      ? buildList(posts, root, pins)
-      : buildEmpty(col, root);
-    const total = posts.length + pins.length;
-    const count = total
-      ? `<p class="column-count">共 ${total} 项</p>`
+    // 该栏目下的子专栏，作为入口列在栏目页顶部
+    const subs = SUB_COLUMNS.filter(s => s.parent === col.slug);
+    const subBlock = subs.length
+      ? `<div class="sub-entries">${subs.map(s => buildSubEntry(s, root)).join('')}</div>`
       : '';
+
+    const pins = col.pins || [];
+    const hasContent = posts.length || pins.length || subs.length;
+    const body = hasContent ? buildList(posts, root, pins) : buildEmpty(col, root);
+    const total = posts.length + pins.length;
+    const count = total ? `<p class="column-count">共 ${total} 项</p>` : '';
 
     return {
       path: `${col.slug}/index.html`,
@@ -129,8 +228,22 @@ hexo.extend.generator.register('columns', function (locals) {
         title: col.name,
         top_img: false,
         comments: false,
-        content: `<div class="column-page">${count}${body}</div>`
+        content: `<div class="column-page">${subBlock}${count}${body}</div>`
       }
     };
   });
+
+  // 子专栏自己的页面
+  const subPages = SUB_COLUMNS.map(sub => ({
+    path: `${sub.slug}/index.html`,
+    layout: ['page'],
+    data: {
+      title: `${sub.name} · ${sub.parentName}`,
+      top_img: false,
+      comments: false,
+      content: `<div class="column-page">${buildSubColumn(sub, root)}</div>`
+    }
+  }));
+
+  return pages.concat(subPages);
 });

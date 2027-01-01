@@ -12,6 +12,7 @@
   var STORE_KEY = 'bgm_muted';
   var HINT_SEEN = 'bgm_hint_seen';
   var HINT_DELAY = 1600;
+  var HINT_AUTO_HIDE = 6000;
 
   function ready(fn) {
     if (document.readyState === 'loading') {
@@ -97,6 +98,11 @@
       if (localStorage.getItem(HINT_SEEN) === '1') return;
       setTimeout(function () {
         hint.classList.add('show');
+        // 自动收起：这只是一句引导，不该长期浮在页面上挡内容
+        // （尤其手机端会压在视频封面上）
+        setTimeout(function () {
+          hint.classList.remove('show');
+        }, HINT_AUTO_HIDE);
       }, HINT_DELAY);
     }
 
@@ -130,6 +136,13 @@
       audio.pause();
       syncUI();
     }
+
+    // 暴露给视频专栏用：视频开播要让音乐让路，播完再接着放
+    window.__bgmPlay = play;
+    window.__bgmPause = pause;
+    window.__bgmIsPlaying = function () {
+      return !audio.paused && !audio.ended;
+    };
 
     // ---- 事件 ----
     toggle.addEventListener('click', function (e) {
