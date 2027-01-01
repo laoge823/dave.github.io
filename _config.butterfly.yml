@@ -37,8 +37,8 @@ social:
 favicon: /img/favicon.ico
 
 avatar:
-  # 想显示头像时，把图片传到 source/images/avatar.jpg，再把下面这行改成 /images/avatar.jpg
-  img:
+  # 个人徽标（豆包设计，已去水印 + 抠透明 + 按头像规范内缩，尖角不会被圆形裁切切掉）
+  img: /images/avatar.png
   effect: false
 
 disable_top_img: false
