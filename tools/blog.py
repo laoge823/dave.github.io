@@ -248,7 +248,17 @@ def hexo_generate():
     info('hexo clean ...')
     rc, out = run(base + ['clean'], timeout=180)
     if rc != 0:
-        warn(f'clean 返回 {rc}')
+        # clean 偶发非 0（public 刚被占用 / 目录状态不一致），
+        # 它做的事其实就是删 public，自己兜底删掉即可，不当成错误。
+        pub = os.path.join(ROOT, 'public')
+        if os.path.isdir(pub):
+            try:
+                shutil.rmtree(pub)
+                dim(f'clean 返回 {rc}，已自行删除 public 兜底')
+            except OSError as ex:
+                warn(f'clean 失败且删不掉 public（{ex}），继续尝试生成')
+        else:
+            dim(f'clean 返回 {rc}（public 本来就不存在，忽略）')
 
     info('hexo generate ...')
     rc, out = run(base + ['generate'], timeout=600)
