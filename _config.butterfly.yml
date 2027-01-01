@@ -29,9 +29,15 @@ code_blocks:
   fullpage: false
 
 # ---------- 社交链接 ----------
+# 2027-01-02 全部移除。原因：
+#   1. GitHub 图标链到 github.com —— 国内直连超时，访客点了就是白屏等待；
+#      而且域名里本来就有 GitHub 用户名，这个入口没带来新信息，只增加失败点。
+#   2. RSS 图标对普通读者没意义 —— 浏览器打开 atom.xml 只会看到一堆 XML 代码，
+#      除非对方用专业阅读器。
+# 想恢复哪个，把对应行取消注释即可。
 social:
-  fab fa-github: https://github.com/laoge823 || GitHub || '#24292e'
-  fas fa-rss: /atom.xml || RSS || '#f26522'
+#  fab fa-github: https://github.com/laoge823 || GitHub || '#24292e'
+#  fas fa-rss: /atom.xml || RSS || '#f26522'
 
 # ---------- 图片 ----------
 favicon: /img/favicon.ico
