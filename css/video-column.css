@@ -1,0 +1,367 @@
+/* ============================================================
+   视频专栏（视听 / 民间传说）
+   风格延续全站：宋体标题、朱砂点缀、浅色卡片。
+   播放器懒加载：点封面才挂 src，不点不耗流量。
+   ============================================================ */
+
+/* ---------- 栏目页里的子专栏入口 ---------- */
+.sub-entries {
+  margin: 0 0 1.8rem;
+}
+
+.sub-entry {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.85rem;
+  border: 1px solid rgba(125, 125, 125, 0.16);
+  border-radius: 12px;
+  background: rgba(125, 125, 125, 0.035);
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(125, 125, 125, 0.16) !important;
+  transition: border-color 0.22s, background 0.22s, transform 0.22s;
+}
+
+.sub-entry:hover {
+  border-color: rgba(180, 69, 47, 0.45) !important;
+  background: rgba(180, 69, 47, 0.05);
+  transform: translateX(2px);
+}
+
+.sub-entry__icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #bb4a2d 0%, #9c3720 100%);
+  color: #fff;
+  font-size: 1rem;
+}
+.sub-entry__icon i {
+  color: #fff;
+}
+
+.sub-entry__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sub-entry__title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: inherit;
+  letter-spacing: 0.04em;
+}
+
+.sub-entry__desc {
+  font-size: 0.84rem;
+  opacity: 0.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sub-entry__count {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+.sub-entry__arrow {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  opacity: 0.35;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.sub-entry:hover .sub-entry__arrow {
+  opacity: 0.8;
+  transform: translateX(3px);
+}
+
+/* ---------- 专栏页 ---------- */
+.sub-column__crumb {
+  font-size: 0.84rem;
+  opacity: 0.55;
+  margin: 0 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.sub-column__crumb a {
+  color: inherit;
+  border-bottom: none !important;
+}
+.sub-column__crumb a:hover {
+  color: #b4452f;
+  opacity: 1;
+}
+.sub-column__sep {
+  opacity: 0.5;
+}
+
+.sub-column__intro {
+  font-size: 0.96rem;
+  line-height: 2;
+  opacity: 0.82;
+  padding: 1.1rem 1.3rem;
+  margin: 0 0 1.8rem;
+  border-left: 3px solid rgba(180, 69, 47, 0.5);
+  background: rgba(125, 125, 125, 0.045);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ---------- 视频卡片 ---------- */
+.video-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.video-card {
+  border: 1px solid rgba(125, 125, 125, 0.16);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(125, 125, 125, 0.025);
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.video-card:hover {
+  border-color: rgba(125, 125, 125, 0.28);
+  box-shadow: 0 6px 24px rgba(16, 24, 36, 0.08);
+}
+
+/* 播放器：16:9 容器 */
+.video-card__player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+.video-card__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0d1117;
+}
+
+/* 未播放时盖在上面的封面 */
+.video-card__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: #0d1117;
+  cursor: pointer;
+  display: block;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 2;
+}
+
+.video-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), filter 0.3s;
+}
+
+.video-card__cover:hover img {
+  transform: scale(1.035);
+  filter: brightness(1.06);
+}
+
+/* 中间播放按钮 */
+.video-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+  transition: transform 0.25s cubic-bezier(0.22, 0.8, 0.3, 1), background 0.25s;
+}
+
+.video-card__play i {
+  color: #9c3720;
+  font-size: 1.4rem;
+  margin-left: 4px;
+  transition: color 0.25s;
+}
+
+.video-card__cover:hover .video-card__play {
+  transform: translate(-50%, -50%) scale(1.09);
+  background: #fff;
+}
+
+/* 时长角标 */
+.video-card__duration {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 播放后封面淡出 */
+.video-card.is-playing .video-card__cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 卡片文字区 */
+.video-card__body {
+  padding: 1.15rem 1.35rem 1.25rem;
+}
+
+.video-card__title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.4rem;
+  line-height: 1.5;
+}
+
+.video-card__subtitle {
+  font-size: 0.88rem;
+  opacity: 0.6;
+  margin: 0 0 0.7rem;
+}
+
+.video-card__desc {
+  font-size: 0.93rem;
+  line-height: 1.85;
+  opacity: 0.78;
+  margin: 0 0 0.9rem;
+}
+
+.video-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+.video-card__tag {
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 窄屏 ---------- */
+@media screen and (max-width: 768px) {
+  .sub-entry {
+    padding: 0.85rem 0.9rem;
+    gap: 0.75rem;
+  }
+  .sub-entry__icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  .sub-entry__title {
+    font-size: 1rem;
+  }
+  .sub-entry__desc {
+    font-size: 0.76rem;
+  }
+  .sub-entry__count {
+    display: none;
+  }
+
+  .sub-column__intro {
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  .video-card__play {
+    width: 46px;
+    height: 46px;
+  }
+  .video-card__play i {
+    font-size: 0.95rem;
+    margin-left: 2px;
+  }
+
+  .video-card__body {
+    padding: 0.95rem 1rem 1.05rem;
+  }
+  .video-card__title {
+    font-size: 1.08rem;
+  }
+
+  /* 手机上播放按钮往左上挪一点，给右下角的音乐唱针让出空间 */
+  .video-card__duration {
+    right: 8px;
+    bottom: 8px;
+    font-size: 0.72rem;
+  }
+}
+
+/* ---------- 暗色模式 ---------- */
+[data-theme='dark'] .sub-entry {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.03);
+}
+[data-theme='dark'] .sub-entry:hover {
+  border-color: rgba(212, 105, 79, 0.5) !important;
+  background: rgba(212, 105, 79, 0.08);
+}
+
+[data-theme='dark'] .sub-column__intro {
+  border-left-color: rgba(212, 105, 79, 0.55);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+[data-theme='dark'] .video-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+}
+[data-theme='dark'] .video-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .video-card__play {
+  background: rgba(20, 20, 20, 0.86);
+}
+[data-theme='dark'] .video-card__play i {
+  color: #e8b09c;
+}
+[data-theme='dark'] .video-card__cover:hover .video-card__play {
+  background: #1a1a1a;
+}
+
+[data-theme='dark'] .sub-column__crumb a:hover {
+  color: #d4694f;
+}
