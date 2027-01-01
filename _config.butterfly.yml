@@ -283,7 +283,7 @@ enter_transitions: true
 # ---------- 自定义样式注入 ----------
 inject:
   head:
-    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=14">
+    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=15">
     - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=3">
     - <link rel="stylesheet" href="/dave.github.io/css/bookmark.css?v=1">
     - <link rel="stylesheet" href="/dave.github.io/css/video-column.css?v=3">
