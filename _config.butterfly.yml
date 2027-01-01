@@ -293,32 +293,43 @@ inject:
     - <script src="/dave.github.io/js/bookmark.js?v=1" defer></script>
     - <script src="/dave.github.io/js/video-column.js?v=2" defer></script>
     - <script src="/dave.github.io/js/photo-column.js?v=1" defer></script>
+    - <script src="/dave.github.io/js/waline-init.js?v=1" defer></script>
 
-# ---------- 评论系统（Giscus） ----------
-# 评论存在 GitHub Discussions 里，访客用 GitHub 账号登录即可发言。
-# repo_id 与 category_id 来自 giscus.app 的配置生成器。
+# ---------- 评论系统（Waline） ----------
+# 为什么从 Giscus 换成 Waline：
+#   Giscus 存在 GitHub Discussions 里，要求访客有 GitHub 账号、还得能打开
+#   github.com。博客人都是国内普通读者，这两条几乎都做不到，等于没有评论。
+#   Waline 自托管，读者填个昵称就能留言，不需要任何账号。
+#
+# 部署方式：腾讯云开发一键部署（serverURL 待填）
+#   https://waline.js.org/guide/deploy/cloudbase.html
 comments:
-  use: Giscus
+  use: Waline
   text: true
   lazyload: false
   count: true
   card_post_count: true
 
-giscus:
-  repo: laoge823/dave.github.io
-  repo_id: R_kgDOT2DRhA
-  category_id: DIC_kwDOT2DRhM4DO42u
-  light_theme: light
-  dark_theme: dark
-  js: https://giscus.app/client.js
+waline:
+  # 部署完成后把访问地址填这里，形如 https://xxxx.service.tcloudbase.com
+  # 不填的话评论区不会加载（下面有显式判断，不会报错刷屏）
+  serverURL:
+  bg:
+  # 用 Waline 自己的计数器替代不蒜子的文章阅读量（可留 false 用不蒜子）
+  pageview: false
   option:
-    data-mapping: pathname
-    data-reactions-enabled: 1
-    data-emit-metadata: 1
-    data-input-position: top
-    data-lang: zh-CN
-    data-loading: lazy
-    crossorigin: anonymous
+    # 评论框语言
+    lang: zh-CN
+    # 反应表情
+    reaction: true
+    # 匿名昵称，不强制登录
+    login: disable
+    # 评论前必填的项
+    requiredMeta: ['nick']
+    # 每页评论数
+    pageSize: 10
+    # 图片上传（云开发没配存储就先关掉，开了会报错）
+    imageUploader: false
 
 # 主题默认走 jsdelivr，国内连不上导致图标全变方块。
 CDN:
