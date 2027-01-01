@@ -286,7 +286,32 @@ inject:
   bottom:
     - <script src="/dave.github.io/js/bgm.js?v=2" defer></script>
 
-# ---------- 资源 CDN ----------
+# ---------- 评论系统（Giscus） ----------
+# 评论存在 GitHub Discussions 里，访客用 GitHub 账号登录即可发言。
+# repo_id 与 category_id 来自 giscus.app 的配置生成器。
+comments:
+  use: Giscus
+  text: true
+  lazyload: false
+  count: true
+  card_post_count: true
+
+giscus:
+  repo: laoge823/dave.github.io
+  repo_id: R_kgDOT2DRhA
+  category_id: DIC_kwDOT2DRhM4DO42u
+  light_theme: light
+  dark_theme: dark
+  js: https://giscus.app/client.js
+  option:
+    data-mapping: pathname
+    data-reactions-enabled: 1
+    data-emit-metadata: 1
+    data-input-position: top
+    data-lang: zh-CN
+    data-loading: lazy
+    crossorigin: anonymous
+
 # 主题默认走 jsdelivr，国内连不上导致图标全变方块。
 CDN:
   option: jsdelivr
