@@ -293,7 +293,8 @@ inject:
     - <script src="/dave.github.io/js/bookmark.js?v=1" defer></script>
     - <script src="/dave.github.io/js/video-column.js?v=2" defer></script>
     - <script src="/dave.github.io/js/photo-column.js?v=1" defer></script>
-    - <script src="/dave.github.io/js/waline-init.js?v=1" defer></script>
+    # 评论区已关闭，脚本一并停掉（重开评论时把这行取消注释）
+    # - <script src="/dave.github.io/js/waline-init.js?v=1" defer></script>
 
 # ---------- 评论系统（Waline） ----------
 # 为什么从 Giscus 换成 Waline：
@@ -304,10 +305,12 @@ inject:
 # 部署方式：腾讯云开发一键部署（serverURL 待填）
 #   https://waline.js.org/guide/deploy/cloudbase.html
 comments:
-  use: Waline
+  # 评论区暂时关闭（2027-01-01 决定）。
+  # 要重开：把 use 改回 Waline，并在下方 waline.serverURL 填上部署地址。
+  use:
   text: true
   lazyload: false
-  count: true
+  count: false
   # ⚠️ 必须保持 false：主题的 card-post-count/waline.pug 第一行是
   #   theme.waline.serverURL.replace(...)，serverURL 为空时直接抛
   #   TypeError，会把首页渲染成 0 字节白屏（2027-01-01 踩过）。
