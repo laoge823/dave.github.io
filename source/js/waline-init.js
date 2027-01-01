@@ -17,11 +17,12 @@
   // ↑↑↑ 形如 https://xxx.service.tcloudbase.com ↑↑↑
 
   var VERSION = '3';
-  // 依次尝试，前面挂了自动换下一个
+  // 依次尝试，前面挂了自动换下一个。
+  // jsdmirror 是 jsDelivr 的国内镜像，路径规则一致 —— 直接用 jsdelivr 会被 reset。
   var CDNS = [
+    'https://cdn.jsdmirror.com/npm/@waline/client@' + VERSION + '/dist/',
     'https://npm.elemecdn.com/@waline/client@' + VERSION + '/dist/',
-    'https://unpkg.com/@waline/client@' + VERSION + '/dist/',
-    'https://cdn.jsdelivr.net/npm/@waline/client@' + VERSION + '/dist/'
+    'https://unpkg.com/@waline/client@' + VERSION + '/dist/'
   ];
 
   var loaded = false;

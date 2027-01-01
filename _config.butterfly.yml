@@ -338,6 +338,18 @@ waline:
     # 图片上传（云开发没配存储就先关掉，开了会报错）
     imageUploader: false
 
-# 主题默认走 jsdelivr，国内连不上导致图标全变方块。
+# ---------- 静态资源 CDN ----------
+# 主题默认走 jsdelivr，实测国内被 reset（ERR_CONNECTION_RESET），
+# 表现就是顶部菜单的 Font Awesome 图标全变成方块、subtitle 打字机不生效。
+#
+# 换成 cdn.jsdmirror.com —— 它是 jsDelivr 的国内镜像，路径规则完全一致，
+# 但能解析较新的版本（elemecdn 上 fontawesome 7.3.1 / typed.js 3.0.0 都是 404）。
+# 实测三者均 200：fontawesome 90KB/0.12s、pjax 24KB/0.14s、typed.js 10KB/0.54s。
 CDN:
-  option: jsdelivr
+  # internal_provider 保持 local：主题自身的 css/js 就打包在站点里，不必外链
+  internal_provider: local
+  # 所有第三方库统一走这个 provider
+  third_party_provider: custom
+  # 占位符说明：name=包名，version=版本号，min_file=压缩后的文件路径
+  custom_format: https://cdn.jsdmirror.com/npm/${name}@${version}/${min_file}
+  version: true
