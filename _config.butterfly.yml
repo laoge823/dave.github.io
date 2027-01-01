@@ -145,11 +145,14 @@ aside:
   card_author:
     enable: true
     description: 记录技术、民俗与影像
+    # 原先是「关注我」链到 GitHub，但国内打不开 github.com，访客点了白屏。
+    # 改成「收藏本站」：纯本地引导，不依赖任何外网，100% 可用。
+    # 实际行为由 js/bookmark.js 接管（该脚本会剥掉 link 属性）。
     button:
       enable: true
-      icon: fab fa-github
-      text: 关注我
-      link: https://github.com/laoge823
+      icon: fas fa-star
+      text: 收藏本站
+      link: ''
   card_announcement:
     enable: false
     content:
@@ -280,11 +283,13 @@ enter_transitions: true
 # ---------- 自定义样式注入 ----------
 inject:
   head:
-    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=13">
+    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=14">
     - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=2">
+    - <link rel="stylesheet" href="/dave.github.io/css/bookmark.css?v=1">
     - <link rel="stylesheet" href="https://npm.elemecdn.com/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   bottom:
     - <script src="/dave.github.io/js/bgm.js?v=2" defer></script>
+    - <script src="/dave.github.io/js/bookmark.js?v=1" defer></script>
 
 # ---------- 评论系统（Giscus） ----------
 # 评论存在 GitHub Discussions 里，访客用 GitHub 账号登录即可发言。
