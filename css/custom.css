@@ -169,10 +169,16 @@
   border-radius: 8px;
 }
 
-/* ---------- 侧栏头像：没有头像图时，用 CSS 画一个字母标记 ---------- */
-/* 主题结构：.card-info > .avatar-img > img，姓名是 .author-info-name */
+/* ---------- 侧栏头像 ----------
+   早期还没做徽标时，这里用 CSS 画了个「歌」字色块顶着。
+   2027-01-02 换上真头像图（/images/avatar.png）后，下面这一段已废弃，
+   保留注释只为说明缘由 —— 别再把 img 藏起来。 */
 .card-info .avatar-img img {
-  display: none !important;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #faf9f6;
 }
 
 .card-info .avatar-img {
@@ -180,22 +186,9 @@
   height: 110px;
   margin: 0 auto 12px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #b4452f 0%, #2f5d62 100%);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
   position: relative;
-}
-
-.card-info .avatar-img::after {
-  content: '歌';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 42px;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 0;
+  overflow: hidden;
 }
 
 /* ---------- 滚动条 ---------- */
@@ -448,7 +441,8 @@ body,
     width: 88px;
     height: 88px;
   }
-  .card-info .avatar-img::after {
-    font-size: 34px;
+  .card-info .avatar-img img {
+    width: 88px;
+    height: 88px;
   }
 }
