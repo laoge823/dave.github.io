@@ -282,5 +282,11 @@ inject:
   head:
     - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=13">
     - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=2">
+    - <link rel="stylesheet" href="https://npm.elemecdn.com/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   bottom:
     - <script src="/dave.github.io/js/bgm.js?v=2" defer></script>
+
+# ---------- 资源 CDN ----------
+# 主题默认走 jsdelivr，国内连不上导致图标全变方块。
+CDN:
+  option: jsdelivr
