@@ -1,0 +1,223 @@
+/* ============================================================
+   收藏本站 —— 浮层样式
+   与全站风格一致：浅色卡片、朱砂主色、圆角柔和。
+   ============================================================ */
+
+/* 卡片里那个按钮：去掉链接感，变成真正的按钮 */
+#card-info-btn {
+  cursor: pointer;
+  user-select: none;
+  /* 主题默认暗色下是灰底浅字，几乎看不出可点，这里统一成朱砂色 */
+  background: linear-gradient(135deg, #bb4a2d 0%, #9c3720 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(156, 55, 32, 0.28) !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+#card-info-btn i,
+#card-info-btn span {
+  color: #fff !important;
+}
+#card-info-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 14px rgba(156, 55, 32, 0.4) !important;
+  color: #fff !important;
+}
+#card-info-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 5px rgba(156, 55, 32, 0.32) !important;
+}
+
+/* ---------- 浮层 ---------- */
+.bm-tip {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 24, 36, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+.bm-tip.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bm-tip__body {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 22px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(16, 24, 36, 0.24);
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.26s cubic-bezier(0.22, 0.8, 0.3, 1);
+  text-align: center;
+}
+.bm-tip.is-open .bm-tip__body {
+  transform: translateY(0) scale(1);
+}
+
+.bm-tip__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f2a38;
+  letter-spacing: 0.02em;
+}
+
+.bm-tip__desc {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #5a6675;
+}
+
+/* 快捷键示意 */
+.bm-tip__kbd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  min-height: 34px;
+}
+.bm-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #d8dee6;
+  border-bottom-width: 2px;
+  background: linear-gradient(180deg, #fbfcfd 0%, #f1f4f8 100%);
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b3846;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+.bm-plus {
+  font-size: 13px;
+  color: #97a2b0;
+}
+
+/* 网址框 */
+.bm-tip__url {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 10px;
+  margin: 0 0 16px;
+  border: 1px solid #dfe4eb;
+  border-radius: 8px;
+  background: #f7f9fb;
+  font-size: 12px;
+  color: #66707e;
+  text-align: center;
+  font-family: inherit;
+  outline: none;
+}
+.bm-tip__url:focus {
+  border-color: #a63e26;
+  background: #fff;
+}
+
+/* 操作按钮 */
+.bm-tip__actions {
+  display: flex;
+  gap: 10px;
+}
+.bm-tip__btn {
+  flex: 1;
+  height: 38px;
+  border: 1px solid #dfe4eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #3d4a58;
+  font-size: 13.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.bm-tip__btn:hover {
+  background: #f4f6f9;
+  border-color: #c9d2dc;
+}
+.bm-tip__btn--primary {
+  border-color: #a63e26;
+  background: #a63e26;
+  color: #fff;
+}
+.bm-tip__btn--primary:hover {
+  background: #8f341f;
+  border-color: #8f341f;
+  color: #fff;
+}
+
+/* 确保卡片按钮在窄屏也能点 */
+@media screen and (max-width: 768px) {
+  .bm-tip__body {
+    max-width: 100%;
+  }
+}
+
+/* ---------- 暗色模式 ---------- */
+[data-theme='dark'] .bm-tip {
+  background: rgba(0, 0, 0, 0.58);
+}
+[data-theme='dark'] .bm-tip__body {
+  background: #22272e;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+[data-theme='dark'] .bm-tip__title {
+  color: #e6ebf1;
+}
+[data-theme='dark'] .bm-tip__desc {
+  color: #a5b0bd;
+}
+[data-theme='dark'] .bm-key {
+  border-color: #3a4148;
+  background: linear-gradient(180deg, #2b3138 0%, #23282e 100%);
+  color: #d5dde6;
+  box-shadow: none;
+}
+[data-theme='dark'] .bm-plus {
+  color: #6f7a86;
+}
+[data-theme='dark'] .bm-tip__url {
+  border-color: #3a4148;
+  background: #1b2026;
+  color: #98a3b0;
+}
+[data-theme='dark'] .bm-tip__url:focus {
+  border-color: #c25a3c;
+  background: #161a1f;
+}
+[data-theme='dark'] .bm-tip__btn {
+  border-color: #3a4148;
+  background: #262c33;
+  color: #c3ccd6;
+}
+[data-theme='dark'] .bm-tip__btn:hover {
+  background: #2d343b;
+  border-color: #4a525a;
+}
+[data-theme='dark'] .bm-tip__btn--primary {
+  border-color: #a63e26;
+  background: #a63e26;
+  color: #fff;
+}
+[data-theme='dark'] .bm-tip__btn--primary:hover {
+  background: #b8492e;
+  border-color: #b8492e;
+}
