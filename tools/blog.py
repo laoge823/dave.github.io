@@ -346,6 +346,17 @@ def commit(msg):
     return True
 
 
+def has_unpushed():
+    """本地有没有还没推到远端的 commit。
+    别用 git status --porcelain 判断 —— 它只看工作区，
+    已 commit 未 push 的情况它显示为干净（踩过）。"""
+    rc, out = git('rev-list', '--count', 'origin/source..HEAD', timeout=30)
+    try:
+        return rc == 0 and int((out or '0').strip()) > 0
+    except ValueError:
+        return False
+
+
 def push(max_tries=12):
     """推送。github.com 时通时断，所以：
        1. 先探测可用 IP 写 hosts
@@ -492,16 +503,25 @@ def full_deploy(msg=None, verify_paths=None, expect=None, do_verify=True):
         die('产物自检不通过，已中止（未提交、未推送）')
 
     if msg:
-        if not commit(msg):
-            return False
+        if commit(msg):
+            pass
+        else:
+            # commit 也可能因为「本来就没改动」返回 False，这不等于失败，
+            # 下面还要看有没有攒着没推的提交，所以不当场 return。
+            dim('（无新改动可提交，继续检查待推送提交）')
     else:
-        # 没给消息就看有没有改动
         rc, out = git('status', '--porcelain')
         if not (out or '').strip():
-            warn('没有需要发布的改动')
-            return True
-        if not commit('chore: 更新站点'):
-            return False
+            # 工作区干净 ≠ 没东西要发：可能本地已有 commit 还没推。
+            # 只信 porcelain 会漏推（踩过），这里必须再查一次 ahead。
+            ahead = has_unpushed()
+            if not ahead:
+                warn('没有需要发布的改动')
+                return True
+            info('工作区无改动，但有未推送的提交，继续推送')
+        else:
+            if not commit('chore: 更新站点'):
+                warn('提交没成功，但继续尝试推送已有提交')
 
     if not push():
         die('推送失败。改动已提交在本地，网络恢复后重跑 deploy 即可')
