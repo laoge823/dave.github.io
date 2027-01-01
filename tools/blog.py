@@ -94,12 +94,29 @@ def head(msg):
 
 # ---------------------------------------------------------------- 子进程
 
+def _resolve_cmd(cmd):
+    """Windows 上 npx / hexo 这些实际是 .cmd 脚本，
+    subprocess 不带 shell 时只认 .exe，会 FileNotFoundError（踩过）。
+    这里在 PATH 里补一次 .cmd 解析。"""
+    if os.name != 'nt' or not isinstance(cmd, (list, tuple)):
+        return cmd
+    exe = cmd[0]
+    if os.path.splitext(exe)[1]:
+        return cmd  # 已带扩展名，不动
+    for ext in ('.cmd', '.exe', '.bat', '.com'):
+        found = shutil.which(exe + ext)
+        if found:
+            return [found] + list(cmd[1:])
+    return cmd
+
+
 def run(cmd, cwd=None, check=False, capture=True, timeout=None, env=None):
     """跑命令，返回 (returncode, stdout+stderr)。"""
     e = dict(os.environ)
     # 清掉可能残留的代理变量，需要时由调用方显式设置
     if env:
         e.update(env)
+    cmd = _resolve_cmd(cmd)
     try:
         p = subprocess.run(
             cmd, cwd=cwd or ROOT, shell=isinstance(cmd, str),
@@ -214,15 +231,27 @@ def clean_miora():
     return len(files)
 
 
+def _hexo_cmd():
+    """返回调用 hexo 的命令前缀。
+    优先用本地 node_modules/.bin/hexo（不依赖 PATH、不依赖 npx 联网解析），
+    找不到再退回 npx。Windows 上这两者都是 .cmd，靠 _resolve_cmd 补扩展名。"""
+    local = os.path.join(ROOT, 'node_modules', '.bin',
+                         'hexo.cmd' if os.name == 'nt' else 'hexo')
+    if os.path.exists(local):
+        return [local]
+    return ['npx', 'hexo']
+
+
 def hexo_generate():
     """跑 hexo clean + generate，返回 True/False。"""
+    base = _hexo_cmd()
     info('hexo clean ...')
-    rc, out = run(['npx', 'hexo', 'clean'], timeout=180)
+    rc, out = run(base + ['clean'], timeout=180)
     if rc != 0:
         warn(f'clean 返回 {rc}')
 
     info('hexo generate ...')
-    rc, out = run(['npx', 'hexo', 'generate'], timeout=600)
+    rc, out = run(base + ['generate'], timeout=600)
     if rc != 0:
         err('生成失败，输出如下：')
         print(out[-3000:])
