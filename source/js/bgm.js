@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var AUDIO_SRC = '/dave.github.io/music/chongyang-jihuai.mp3';
+  var AUDIO_SRC = '/dave.github.io/music/chongyang-wangxiang.mp3';
   var STORE_KEY = 'bgm_muted';
   var HINT_SEEN = 'bgm_hint_seen';
   var HINT_DELAY = 1600;
@@ -40,8 +40,8 @@
     wrap.id = 'bgm-player';
     wrap.innerHTML =
       '<div id="bgm-panel">' +
-      '  <p class="bgm-title">重阳寄怀</p>' +
-      '  <p class="bgm-desc">词：老歌　曲：AI 编曲</p>' +
+      '  <p class="bgm-title">重阳望乡时</p>' +
+      '  <p class="bgm-desc">词曲：老歌　编曲：AI</p>' +
       '  <div class="bgm-progress" id="bgm-progress">' +
       '    <div class="bgm-progress__bar" id="bgm-bar"></div>' +
       '  </div>' +
@@ -62,7 +62,7 @@
 
     var hint = document.createElement('div');
     hint.id = 'bgm-hint';
-    hint.textContent = '点这里听听《重阳寄怀》';
+    hint.textContent = '点这里听听《重阳望乡时》';
     document.body.appendChild(hint);
 
     var toggle = document.getElementById('bgm-toggle');

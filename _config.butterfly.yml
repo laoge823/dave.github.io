@@ -281,6 +281,6 @@ enter_transitions: true
 inject:
   head:
     - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=12">
-    - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=1">
+    - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=2">
   bottom:
-    - <script src="/dave.github.io/js/bgm.js?v=1" defer></script>
+    - <script src="/dave.github.io/js/bgm.js?v=2" defer></script>
