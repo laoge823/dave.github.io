@@ -280,7 +280,7 @@ enter_transitions: true
 # ---------- 自定义样式注入 ----------
 inject:
   head:
-    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=12">
+    - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=13">
     - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=2">
   bottom:
     - <script src="/dave.github.io/js/bgm.js?v=2" defer></script>

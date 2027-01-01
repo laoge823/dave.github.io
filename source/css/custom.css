@@ -399,6 +399,40 @@ body,
   min-width: 0;
 }
 
+/* ============================================================
+   首页导航深色化
+   抬头换成浅蓝天空照片后，原来的白色导航文字看不清。
+   顶部未滚动时把站名与菜单改成深墨色，滚下去后主题自带的白底栏不受影响。
+   ============================================================ */
+#page-header:not(.nav-fixed):not(.not-top-img) #nav #blog-info,
+#page-header:not(.nav-fixed):not(.not-top-img) #nav a,
+#page-header:not(.nav-fixed):not(.not-top-img) #nav span.site-page,
+#page-header:not(.nav-fixed):not(.not-top-img) #nav #toggle-menu {
+  color: #1f2a38 !important;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.55);
+}
+
+#page-header:not(.nav-fixed):not(.not-top-img) #nav a:hover,
+#page-header:not(.nav-fixed):not(.not-top-img) #nav span.site-page:hover,
+#page-header:not(.nav-fixed):not(.not-top-img) #nav #blog-info:hover,
+#page-header:not(.nav-fixed):not(.not-top-img) #nav #toggle-menu:hover {
+  color: #a63e26 !important;
+}
+
+/* 搜索图标的鼠标悬停 */
+#page-header:not(.nav-fixed):not(.not-top-img) #nav #search-button .search:hover {
+  color: #a63e26 !important;
+}
+
+/* 深色模式下抬头照片已被压暗，导航回到浅色 */
+[data-theme='dark'] #page-header:not(.nav-fixed):not(.not-top-img) #nav #blog-info,
+[data-theme='dark'] #page-header:not(.nav-fixed):not(.not-top-img) #nav a,
+[data-theme='dark'] #page-header:not(.nav-fixed):not(.not-top-img) #nav span.site-page,
+[data-theme='dark'] #page-header:not(.nav-fixed):not(.not-top-img) #nav #toggle-menu {
+  color: #eceae5 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
 /* ---------- 移动端：抬头压低 ---------- */
 @media screen and (max-width: 768px) {
   #page-header.full_page {
