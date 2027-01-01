@@ -82,6 +82,20 @@ const SUB_COLUMNS = [
         desc:
           '清乾隆年间的赣西，一个清瘦的读书人，月白粗布衫，收拢的折扇。' +
           '他不做官、不经商，专替乡亲们说话。'
+      },
+      {
+        title: '药鱼',
+        subtitle: '六段合集 · 一支谎言引出的连环误会',
+        date: '2026-11-30',
+        duration: '02:59',
+        src: 'media/shiting/minjian/yaoyu-heji.mp4',
+        poster: 'media/shiting/minjian/yaoyu-cover.jpg',
+        desc:
+          '恒白话放话要在塘里药鱼，惹得村里人扛着家伙跟去捞便宜；他又哄着伢子去支开看塘的人，' +
+          '自己反倒折回去报了丧。等众人扛着门板半路候着，他又坐下哭起来——这回报的是火讯。' +
+          '来来回回六段，一个谎套一个谎，最后自己也被套在里头。',
+        // 文件大，标出来，让人心里有数
+        size: '17 MB'
       }
     ]
   }
@@ -153,6 +167,7 @@ function buildVideoCard(item, root) {
       ${poster ? `<img src="${esc(poster)}" alt="${esc(item.title)}" loading="lazy" />` : ''}
       <span class="video-card__play"><i class="fas fa-play"></i></span>
       ${item.duration ? `<span class="video-card__duration">${esc(item.duration)}</span>` : ''}
+      <span class="video-card__loading"><span class="video-card__spinner"></span>载入中</span>
     </button>
   </div>
   <div class="video-card__body">
@@ -162,6 +177,7 @@ function buildVideoCard(item, root) {
     <div class="video-card__meta">
       <time>${esc(item.date || '')}</time>
       ${item.duration ? `<span class="video-card__tag">${esc(item.duration)}</span>` : ''}
+      ${item.size ? `<span class="video-card__tag">${esc(item.size)}</span>` : ''}
     </div>
   </div>
 </article>`;

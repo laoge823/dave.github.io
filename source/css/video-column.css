@@ -233,6 +233,51 @@
   pointer-events: none;
 }
 
+/* 骨架自己撑住，避免封面隐藏后露出空白 */
+.video-card.is-playing .video-card__play,
+.video-card.is-playing .video-card__duration,
+.video-card.is-playing .video-card__loading {
+  display: none;
+}
+
+/* 载入提示：大文件缓冲时给点反馈，别让人干等着以为没反应 */
+.video-card__loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: rgba(8, 12, 18, 0.78);
+  color: #fff;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.video-card.is-buffering .video-card__loading {
+  display: flex;
+}
+
+.video-card__spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: vc-spin 0.7s linear infinite;
+}
+
+@keyframes vc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* 卡片文字区 */
 .video-card__body {
   padding: 1.15rem 1.35rem 1.25rem;
