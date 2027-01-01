@@ -308,11 +308,15 @@ comments:
   text: true
   lazyload: false
   count: true
-  card_post_count: true
+  # ⚠️ 必须保持 false：主题的 card-post-count/waline.pug 第一行是
+  #   theme.waline.serverURL.replace(...)，serverURL 为空时直接抛
+  #   TypeError，会把首页渲染成 0 字节白屏（2027-01-01 踩过）。
+  # 阅读量已经由不蒜子提供，不需要这个。
+  card_post_count: false
 
 waline:
   # 部署完成后把访问地址填这里，形如 https://xxxx.service.tcloudbase.com
-  # 不填的话评论区不会加载（下面有显式判断，不会报错刷屏）
+  # 留空不会崩（上面 card_post_count 已关），评论区显示「配置中」提示
   serverURL:
   bg:
   # 用 Waline 自己的计数器替代不蒜子的文章阅读量（可留 false 用不蒜子）
