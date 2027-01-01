@@ -56,9 +56,67 @@ const COLUMNS = [
 
 /**
  * 子专栏：挂在某个栏目下面，自成列表页。
- * 视频不走 _posts，直接在这里登记即可。
+ * type: 'video'（默认）走播放器卡片，'photo' 走图片网格 + 灯箱。
+ * 视频和图片都不走 _posts，直接在这里登记即可。
  */
 const SUB_COLUMNS = [
+  {
+    slug: 'shiting/hangzhan',
+    parent: 'shiting',
+    parentName: '视听',
+    name: '珠海航展',
+    type: 'photo',
+    icon: 'fas fa-plane-up',
+    desc: '第 26 届中国国际航空航天博览会的飞行表演现场。',
+    intro:
+      '2026 年秋，珠海。天上一天到晚没停过响动，' +
+      '抬头就是编队、加力、尾迹和音爆云。<br>' +
+      '这里放几张现场拍下的照片，点开可以看大图。',
+    items: [
+      {
+        title: '勇士四机同框',
+        date: '2026-11-06',
+        src: 'media/shiting/hangzhan/hangzhan-01.jpg',
+        thumb: 'media/shiting/hangzhan/hangzhan-01-thumb.jpg',
+        desc: '苏-27 四机楔形编队通场，蓝红涂装在天光里格外扎眼。'
+      },
+      {
+        title: '六机编队',
+        date: '2026-11-06',
+        src: 'media/shiting/hangzhan/hangzhan-02.jpg',
+        thumb: 'media/shiting/hangzhan/hangzhan-02-thumb.jpg',
+        desc: '六架拉开间距，从右后方斜切过来。'
+      },
+      {
+        title: '歼-20 掠空',
+        date: '2026-11-06',
+        src: 'media/shiting/hangzhan/hangzhan-05.jpg',
+        thumb: 'media/shiting/hangzhan/hangzhan-05-thumb.jpg',
+        desc: '一抹深灰从云底滑过去，鸭翼和机身线条看得很清楚。'
+      },
+      {
+        title: '垂直爬升',
+        date: '2026-11-06',
+        src: 'media/shiting/hangzhan/hangzhan-06.jpg',
+        thumb: 'media/shiting/hangzhan/hangzhan-06-thumb.jpg',
+        desc: '机头几乎指着天，翼尖拉出一整条白色涡流。'
+      },
+      {
+        title: '大迎角侧身',
+        date: '2026-11-06',
+        src: 'media/shiting/hangzhan/hangzhan-04.jpg',
+        thumb: 'media/shiting/hangzhan/hangzhan-04-thumb.jpg',
+        desc: '机身侧着压过来，能看清进气道和垂尾的角度。'
+      },
+      {
+        title: '双机穿云',
+        date: '2026-11-06',
+        src: 'media/shiting/hangzhan/hangzhan-03.jpg',
+        thumb: 'media/shiting/hangzhan/hangzhan-03-thumb.jpg',
+        desc: '云层压得低，飞机拖着尾迹从暗处掠过。'
+      }
+    ]
+  },
   {
     slug: 'shiting/minjian',
     parent: 'shiting',
@@ -155,6 +213,43 @@ function buildEmpty(col, root) {
 </div>`;
 }
 
+/* ---------- 图片专栏 ---------- */
+
+function buildPhotoItem(item, root, index) {
+  const full = root + item.src;
+  const thumb = root + (item.thumb || item.src);
+  return `<figure class="photo-item">
+  <button class="photo-item__btn" type="button" data-full="${esc(full)}" data-title="${esc(item.title)}" ${item.desc ? `data-desc="${esc(item.desc)}"` : ''} aria-label="查看大图：${esc(item.title)}">
+    <img class="photo-item__img" src="${esc(thumb)}" alt="${esc(item.title)}" loading="${index < 2 ? 'eager' : 'lazy'}" />
+    <span class="photo-item__zoom"><i class="fas fa-expand"></i></span>
+  </button>
+  <figcaption class="photo-item__cap">
+    <h3 class="photo-item__title">${esc(item.title)}</h3>
+    ${item.desc ? `<p class="photo-item__desc">${esc(item.desc)}</p>` : ''}
+    ${item.date ? `<time class="photo-item__date">${esc(item.date)}</time>` : ''}
+  </figcaption>
+</figure>`;
+}
+
+function buildPhotoColumn(sub, root) {
+  const list = sub.items || [];
+  const photos = list.map((it, i) => buildPhotoItem(it, root, i)).join('\n');
+  const count = list.length ? `<p class="column-count">共 ${list.length} 张照片</p>` : '';
+
+  return `<div class="sub-column">
+  <nav class="sub-column__crumb">
+    <a href="${root}${sub.parent}/">${esc(sub.parentName)}</a>
+    <span class="sub-column__sep">/</span>
+    <span>${esc(sub.name)}</span>
+  </nav>
+  <h1 class="sub-column__title">${esc(sub.name)}</h1>
+  ${sub.desc ? `<p class="sub-column__desc">${esc(sub.desc)}</p>` : ''}
+  ${sub.intro ? `<div class="sub-column__intro">${sub.intro}</div>` : ''}
+  ${count}
+  <div class="photo-grid">${photos}</div>
+</div>`;
+}
+
 /* ---------- 视频专栏 ---------- */
 
 function buildVideoCard(item, root) {
@@ -185,6 +280,9 @@ function buildVideoCard(item, root) {
 }
 
 function buildSubColumn(sub, root) {
+  // 按类型分派：图片专栏走网格 + 灯箱，其余（默认）走视频卡片
+  if (sub.type === 'photo') return buildPhotoColumn(sub, root);
+
   const list = sub.items || [];
   const cards = list.map(it => buildVideoCard(it, root)).join('\n');
   const count = list.length ? `<p class="column-count">共 ${list.length} 支视频</p>` : '';
@@ -203,13 +301,14 @@ function buildSubColumn(sub, root) {
 
 function buildSubEntry(sub, root) {
   const n = (sub.items || []).length;
+  const unit = sub.type === 'photo' ? '张照片' : '支视频';
   return `<a class="sub-entry" href="${root + sub.slug}/">
   <span class="sub-entry__icon"><i class="${esc(sub.icon || 'fas fa-folder')}"></i></span>
   <span class="sub-entry__text">
     <span class="sub-entry__title">${esc(sub.name)}</span>
     <span class="sub-entry__desc">${esc(sub.desc)}</span>
   </span>
-  <span class="sub-entry__count">${n} 支视频</span>
+  <span class="sub-entry__count">${n} ${unit}</span>
   <span class="sub-entry__arrow"><i class="fas fa-chevron-right"></i></span>
 </a>`;
 }

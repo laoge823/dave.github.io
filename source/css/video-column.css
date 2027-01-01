@@ -410,3 +410,306 @@
 [data-theme='dark'] .sub-column__crumb a:hover {
   color: #d4694f;
 }
+
+/* ============================================================
+   图片专栏（视听 / 珠海航展）
+   两列瀑布式网格，点图进灯箱看大图。
+   ============================================================ */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.photo-item {
+  margin: 0;
+  border: 1px solid rgba(125, 125, 125, 0.16);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(125, 125, 125, 0.025);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.photo-item:hover {
+  border-color: rgba(125, 125, 125, 0.3);
+  box-shadow: 0 8px 26px rgba(16, 24, 36, 0.1);
+  transform: translateY(-2px);
+}
+
+.photo-item__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #0d1117;
+  cursor: zoom-in;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.photo-item__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), filter 0.3s;
+}
+
+.photo-item__btn:hover .photo-item__img {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+/* 右上角放大提示 */
+.photo-item__zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(10, 14, 20, 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.24s, transform 0.24s;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.photo-item__btn:hover .photo-item__zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-item__cap {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.photo-item__title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.35rem;
+  line-height: 1.5;
+}
+
+.photo-item__desc {
+  font-size: 0.86rem;
+  line-height: 1.75;
+  opacity: 0.68;
+  margin: 0 0 0.5rem;
+}
+
+.photo-item__date {
+  font-size: 0.76rem;
+  opacity: 0.42;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 灯箱 ---------- */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem 1.5rem;
+  background: rgba(6, 10, 16, 0.985);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+.lb.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lb__stage {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.lb__img {
+  max-width: 100%;
+  max-height: calc(100vh - 11rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  transform: scale(0.97);
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.lb.is-open .lb__img {
+  transform: scale(1);
+}
+
+.lb__cap {
+  text-align: center;
+  max-width: 780px;
+  padding: 0 0.5rem;
+}
+.lb__title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  margin: 0 0 0.3rem;
+}
+.lb__desc {
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 0;
+}
+.lb__idx {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.38);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 关闭与翻页 */
+.lb__close,
+.lb__nav {
+  position: absolute;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.lb__close:hover,
+.lb__nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lb__close {
+  top: 1rem;
+  right: 1rem;
+  width: 42px;
+  height: 42px;
+  font-size: 1rem;
+}
+
+.lb__nav {
+  top: 50%;
+  margin-top: -24px;
+  width: 48px;
+  height: 48px;
+  font-size: 1rem;
+}
+.lb__nav--prev {
+  left: 1rem;
+}
+.lb__nav--next {
+  right: 1rem;
+}
+.lb__nav:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+/* ---------- 窄屏 ---------- */
+@media screen and (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .photo-item__cap {
+    padding: 0.75rem 0.85rem 0.85rem;
+  }
+  .photo-item__title {
+    font-size: 0.95rem;
+  }
+  .photo-item__desc {
+    font-size: 0.8rem;
+  }
+  .lb {
+    padding: 3rem 0.75rem 1rem;
+  }
+  .lb__img {
+    max-height: calc(100vh - 12rem);
+  }
+  .lb__nav {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+  }
+  .lb__nav--prev {
+    left: 0.5rem;
+  }
+  .lb__nav--next {
+    right: 0.5rem;
+  }
+}
+
+/* ---------- 暗色 ---------- */
+[data-theme='dark'] .photo-item {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+}
+[data-theme='dark'] .photo-item:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+}
+
+/* 子专栏自己的大标题：替代主题那行「XX · 视听」，避免和面包屑重复 */
+.sub-column__title {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem;
+  line-height: 1.4;
+}
+
+.sub-column__desc {
+  font-size: 0.92rem;
+  opacity: 0.6;
+  margin: 0 0 1.4rem;
+}
+
+/* 页面级标题（主题自带的「XX · 视听」）在有子专栏标题时隐藏 */
+#page > .page-title + .container .sub-column__title ~ * {
+  /* 占位，实际隐藏规则见下 */
+}
+
+@media screen and (max-width: 768px) {
+  .sub-column__title {
+    font-size: 1.42rem;
+  }
+}
+
+[data-theme='dark'] .sub-column__desc {
+  opacity: 0.55;
+}
+
+/* 有子专栏时，主题那行「XX · 视听」与面包屑重复，直接隐掉 */
+#page > .page-title:has(+ .container .sub-column) {
+  display: none;
+}
+/* :has() 兼容性兜底：老浏览器用相邻选择器也能盖住大部分情况 */
+#page > .page-title + .container .sub-column {
+  margin-top: 0;
+}

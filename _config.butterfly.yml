@@ -286,12 +286,13 @@ inject:
     - <link rel="stylesheet" href="/dave.github.io/css/custom.css?v=14">
     - <link rel="stylesheet" href="/dave.github.io/css/bgm.css?v=3">
     - <link rel="stylesheet" href="/dave.github.io/css/bookmark.css?v=1">
-    - <link rel="stylesheet" href="/dave.github.io/css/video-column.css?v=2">
+    - <link rel="stylesheet" href="/dave.github.io/css/video-column.css?v=3">
     - <link rel="stylesheet" href="https://npm.elemecdn.com/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   bottom:
     - <script src="/dave.github.io/js/bgm.js?v=3" defer></script>
     - <script src="/dave.github.io/js/bookmark.js?v=1" defer></script>
     - <script src="/dave.github.io/js/video-column.js?v=2" defer></script>
+    - <script src="/dave.github.io/js/photo-column.js?v=1" defer></script>
 
 # ---------- 评论系统（Giscus） ----------
 # 评论存在 GitHub Discussions 里，访客用 GitHub 账号登录即可发言。
