@@ -63,6 +63,8 @@
     var src = video.getAttribute('data-src');
     if (src && !video.src) {
       video.src = src;
+      // 大文件要缓冲，先给个「载入中」，等到能播再撤
+      card.classList.add('is-buffering');
     }
 
     pauseOthers(video);
@@ -71,6 +73,7 @@
     if (p && typeof p.catch === 'function') {
       p.catch(function () {
         // 自动播放被拦（少见，因为这是用户点击触发），保持封面不动
+        card.classList.remove('is-buffering');
       });
     }
     card.classList.add('is-playing');
@@ -94,6 +97,20 @@
       }
 
       if (video) {
+        // 缓冲进度：能播了就把「载入中」撤掉
+        video.addEventListener('canplay', function () {
+          var c = this.closest('.video-card');
+          if (c) c.classList.remove('is-buffering');
+        });
+        video.addEventListener('playing', function () {
+          var c = this.closest('.video-card');
+          if (c) c.classList.remove('is-buffering');
+        });
+        video.addEventListener('waiting', function () {
+          var c = this.closest('.video-card');
+          if (c) c.classList.add('is-buffering');
+        });
+
         // 暂停时把封面放回来，方便再点一次
         video.addEventListener('pause', function () {
           var c = this.closest('.video-card');
@@ -105,6 +122,7 @@
           var c = this.closest('.video-card');
           if (c) {
             c.classList.remove('is-playing');
+            c.classList.remove('is-buffering');
             this.currentTime = 0;
           }
           resumeBgm();
