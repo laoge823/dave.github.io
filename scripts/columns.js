@@ -79,6 +79,7 @@ const SUB_COLUMNS = [
         duration: '00:30',
         src: 'media/shiting/minjian/hengbaihua-intro.mp4',
         poster: 'media/shiting/minjian/cover.jpg',
+        size: '1.3 MB',
         desc:
           '清乾隆年间的赣西，一个清瘦的读书人，月白粗布衫，收拢的折扇。' +
           '他不做官、不经商，专替乡亲们说话。'
@@ -95,7 +96,7 @@ const SUB_COLUMNS = [
           '自己反倒折回去报了丧。等众人扛着门板半路候着，他又坐下哭起来——这回报的是火讯。' +
           '来来回回六段，一个谎套一个谎，最后自己也被套在里头。',
         // 文件大，标出来，让人心里有数
-        size: '17 MB'
+        size: '6.5 MB'
       }
     ]
   }
