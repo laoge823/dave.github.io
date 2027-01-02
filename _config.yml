@@ -31,6 +31,7 @@ skip_render:
   - manual/*
   - manual-duanju/*
   - manual-yuanlin/*
+  - manual-yuanlin-dieshan/*
 
 # Writing
 new_post_name: :title.md

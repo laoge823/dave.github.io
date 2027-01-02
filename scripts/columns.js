@@ -55,6 +55,12 @@ const COLUMNS = [
         path: 'manual-yuanlin/',
         desc: '以明清江南私家园林为基准，拆解叠山理水到障景借景的观看逻辑',
         date: '2027-01-02'
+      },
+      {
+        title: '中国园林之叠山详解',
+        path: 'manual-yuanlin-dieshan/',
+        desc: '从石形山势、石材四品到做法八要与忌病，环秀山庄实例拆解',
+        date: '2027-01-02'
       }
     ]
   }

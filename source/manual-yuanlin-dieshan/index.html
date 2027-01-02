@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国园林之叠山详解</title>
+<style>
+  :root{
+    --ink:#2a2620; --ink2:#5a3a24; --accent:#a86b3c; --rule:#ded2b8;
+    --paper:#fdfaf3; --bg:#efe7d8; --soft:#f7f2e6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+    font-size:16px; line-height:1.9; -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:940px; margin:0 auto; background:var(--paper); box-shadow:0 2px 20px rgba(0,0,0,.09)}
+  .inner{padding:52px 58px 64px}
+
+  .kicker{font-size:12.5px; letter-spacing:.36em; color:var(--accent); margin-bottom:10px}
+  h1{font-size:34px; line-height:1.35; margin:0 0 10px; letter-spacing:.06em; font-weight:600}
+  .sub{font-size:15px; color:#6b6154; margin:0 0 6px}
+  .meta{font-size:12.5px; color:#8a8073; margin:0 0 26px; letter-spacing:.06em}
+  .rule{height:1px; background:var(--rule); margin:26px 0 0}
+
+  nav.toc{background:var(--soft); border:1px solid var(--rule); border-radius:3px; padding:16px 22px; margin:26px 0 8px}
+  nav.toc .tt{font-size:12.5px; letter-spacing:.24em; color:var(--accent); margin-bottom:8px}
+  nav.toc ol{margin:0; padding-left:20px; font-size:14.5px; columns:2; column-gap:32px}
+  nav.toc li{margin:3px 0; break-inside:avoid}
+  nav.toc a{color:var(--ink2); text-decoration:none; border-bottom:1px dotted #c9bda3}
+  nav.toc a:hover{color:var(--accent)}
+
+  h2{font-size:21px; margin:46px 0 14px; padding-left:13px; border-left:4px solid var(--accent); letter-spacing:.04em; font-weight:600}
+  h3{font-size:16.5px; margin:26px 0 8px; color:#7a3f2a; letter-spacing:.03em; font-weight:600}
+  p{margin:0 0 12px; text-align:justify}
+  strong{color:var(--ink2); font-weight:600}
+  em{font-style:normal; background:linear-gradient(transparent 62%, #f0e2c9 62%); padding:0 1px}
+
+  ul,ol{margin:0 0 14px; padding-left:24px}
+  li{margin:5px 0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:14.5px}
+  th,td{border:1px solid var(--rule); padding:9px 11px; vertical-align:top; text-align:left; line-height:1.7}
+  th{background:#f1e7d3; color:var(--ink2); font-weight:600; white-space:nowrap}
+  tbody tr:nth-child(even){background:#fbf7ee}
+
+  figure{margin:20px 0 22px; padding:8px 8px 4px; background:var(--soft); border:1px solid var(--rule); border-radius:3px}
+  figure svg{display:block; width:100%; height:auto}
+  figcaption{font-size:12.5px; color:#7d7263; line-height:1.7; padding:7px 4px 4px}
+
+  blockquote{margin:18px 0; padding:13px 18px; background:var(--soft); border-left:4px solid #b8493f; font-size:14.5px; color:#4a4238}
+  blockquote span{display:block; font-size:12.5px; color:#8a7f6d; margin-top:4px}
+
+  .card{background:var(--soft); border:1px solid var(--rule); border-radius:3px; padding:14px 18px; margin:16px 0}
+  .card .h{font-size:13px; letter-spacing:.2em; color:var(--accent); margin-bottom:6px}
+
+  .steps{counter-reset:s; list-style:none; padding-left:0; margin:14px 0 18px}
+  .steps > li{counter-increment:s; position:relative; padding-left:40px; margin:12px 0}
+  .steps > li::before{
+    content:counter(s); position:absolute; left:0; top:2px;
+    width:26px; height:26px; line-height:26px; text-align:center;
+    background:var(--accent); color:#fff; border-radius:50%; font-size:13px;
+  }
+  .steps b{display:block; color:var(--ink2); margin-bottom:1px}
+
+  .foot{margin-top:46px; padding-top:16px; border-top:1px solid var(--rule); font-size:12.5px; color:#8a8073; line-height:1.8}
+
+  @media (max-width:760px){
+    .inner{padding:30px 20px 40px}
+    h1{font-size:26px}
+    nav.toc ol{columns:1}
+    th{white-space:normal}
+  }
+  @media print{
+    body{background:#fff}
+    .page{max-width:none; box-shadow:none}
+    .inner{padding:0}
+    nav.toc{break-inside:avoid}
+    figure,table,blockquote{break-inside:avoid}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="inner">
+
+  <div class="kicker">中 国 造 园 · 专 题</div>
+  <h1>中国园林之叠山详解</h1>
+  <p class="sub">石形与山势：从《园冶》的法度到环秀山庄的一座山</p>
+  <p class="meta">资料整理版 · 含三张结构示意图</p>
+  <div class="rule"></div>
+
+  <nav class="toc">
+    <div class="tt">目 次</div>
+    <ol>
+      <li><a href="#s1">总纲：石形与山势</a></li>
+      <li><a href="#s2">源流：从求仙到可游</a></li>
+      <li><a href="#s3">石材四品</a></li>
+      <li><a href="#s4">体式：按位置的八类</a></li>
+      <li><a href="#s5">做法八要</a></li>
+      <li><a href="#s6">标准与忌病</a></li>
+      <li><a href="#s7">实例拆解：环秀山庄</a></li>
+      <li><a href="#s8">传承与当代</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s1">一 · 总纲：石形与山势</h2>
+
+  <p>叠山不是堆石头，而是<strong>把山水画的“皴、势、远”翻译成可以走进去的立体山</strong>。最高的标准是“宛自天开”，最低的标准是“不像假山”。</p>
+
+  <p>拆开来看只有两个字：<em>石形</em>与<em>山势</em>。石形是材料问题——你手里是什么石头、它有什么纹理、能立还是能卧；山势是结构问题——主次怎么分、远近怎么造、人从哪里进、从哪里看。多数失败的假山，病都出在<strong>只做了石头的形，没做山水的势</strong>：远看是一堆好看的石头，近看没有一条能走的路，转个身就没有可看的东西。</p>
+
+  <p>计成在《园冶》里把这件事写成了一篇可操作的“掇山”，这是中国园林史上第一次把叠山从匠作经验提炼成法度。下面六节，就是围绕这两个字把这篇法度重新讲一遍。</p>
+
+  <h2 id="s2">二 · 源流：从求仙的高台到可游的山水</h2>
+
+  <table>
+    <thead><tr><th>时期</th><th>转折</th></tr></thead>
+    <tbody>
+      <tr><td>秦汉</td><td>建章宫太液池中起蓬莱、方丈、瀛洲三山，“一池三山”成为皇家园林的祖型。堆土为山，意在求仙，不在审美。</td></tr>
+      <tr><td>魏晋南北朝</td><td>士人园林兴起，山由“神山”转为“可游之山”，仍以土山为主，重“自然而然”。</td></tr>
+      <tr><td>唐宋</td><td>由写实转写意。白居易履道坊宅园以石为友，李德裕平泉庄聚石成癖，赏石从造景中独立出来。</td></tr>
+      <tr><td>北宋</td><td>徽宗政和七年（1117）起建艮岳，万岁山五峰、花石纲运太湖石，叠山技艺与石癖同达极致；靖康之变（1127）后废毁。</td></tr>
+      <tr><td>明</td><td>计成《园冶》（1631）首设“掇山”专篇，叠山第一次有了法度；张南垣主“以土代石”“平岗小坂”，反对罗列奇峰。</td></tr>
+      <tr><td>清</td><td>戈裕良（环秀山庄）、张然父子（皇家园林）；个园以石分四季。叠山进入写意造境的成熟期。</td></tr>
+    </tbody>
+  </table>
+
+  <p>一句话概括这条线：<strong>山从“求仙的高台”，变成了“可以走进去的山水”。</strong>这个转变完成后，评价假山的第一标准就不再是“像不像山”，而是“能不能游”。</p>
+
+  <h2 id="s3">三 · 石材四品</h2>
+
+  <p>石头的性格决定山的性格。选石不是选颜色，是选它能不能“长”出你想要的那种山势。</p>
+
+  <figure>
+    <svg viewBox="610 22 310 418" role="img" aria-label="四种石材形态对比：湖石、黄石、宣石、石笋">
+      <rect x="0" y="0" width="940" height="560" fill="#f7f2e6"/>
+      <rect x="620" y="30" width="290" height="400" fill="#fbf8f0" stroke="#ded2b8"/>
+      <text x="636" y="56" font-size="15" font-weight="700" fill="#5a3a24" font-family="Songti SC, STSong, serif">石材四品</text>
+
+      <path d="M 718,128 C 708,116 710,98 722,90 C 716,76 730,66 744,70 C 754,58 774,60 782,72 C 798,66 812,76 814,90 C 828,94 834,108 826,120 C 830,132 818,138 806,132 C 790,140 772,136 764,128 C 748,134 730,132 718,128 Z" fill="#c3b9a6" stroke="#8a8070" stroke-width="1.6"/>
+      <circle cx="736" cy="102" r="5" fill="#fbf8f0"/>
+      <circle cx="764" cy="86" r="6" fill="#fbf8f0"/>
+      <circle cx="800" cy="106" r="4.5" fill="#fbf8f0"/>
+      <circle cx="784" cy="118" r="3.5" fill="#fbf8f0"/>
+      <line x1="708" y1="129" x2="830" y2="129" stroke="#c9bda3" stroke-width="1.2"/>
+      <text x="770" y="148" text-anchor="middle" font-size="12.5" fill="#5a3a24" font-family="Songti SC, STSong, serif">湖石 · 瘦皱漏透</text>
+
+      <path d="M 716,222 L 716,194 L 744,186 L 776,196 L 776,222 Z" fill="#bcb2a0" stroke="#8a8070" stroke-width="1.4"/>
+      <path d="M 780,222 L 780,188 L 810,178 L 840,190 L 840,222 Z" fill="#c7bda9" stroke="#8a8070" stroke-width="1.4"/>
+      <path d="M 726,194 L 732,168 L 762,160 L 784,172 L 780,196 Z" fill="#c2b8a4" stroke="#8a8070" stroke-width="1.4"/>
+      <path d="M 788,188 L 796,170 L 824,164 L 838,176 L 834,190 Z" fill="#b8ae9c" stroke="#8a8070" stroke-width="1.4"/>
+      <line x1="708" y1="223" x2="846" y2="223" stroke="#c9bda3" stroke-width="1.2"/>
+      <text x="770" y="242" text-anchor="middle" font-size="12.5" fill="#5a3a24" font-family="Songti SC, STSong, serif">黄石 · 方硬雄浑</text>
+
+      <path d="M 716,310 C 712,290 720,268 736,258 C 748,248 768,246 782,256 C 798,246 822,250 830,266 C 844,274 846,296 836,310 Z" fill="#f3efe3" stroke="#cfc7b2" stroke-width="1.5"/>
+      <g stroke="#ded7c4" stroke-width="1.2" fill="none">
+        <path d="M 734,262 L 732,310"/><path d="M 748,258 L 746,310"/>
+        <path d="M 762,256 L 762,310"/><path d="M 776,258 L 778,310"/>
+        <path d="M 790,260 L 794,310"/><path d="M 806,264 L 812,310"/>
+        <path d="M 820,274 L 826,310"/>
+      </g>
+      <line x1="708" y1="311" x2="840" y2="311" stroke="#c9bda3" stroke-width="1.2"/>
+      <text x="770" y="330" text-anchor="middle" font-size="12.5" fill="#5a3a24" font-family="Songti SC, STSong, serif">宣石 · 色白如雪</text>
+
+      <path d="M 726,396 L 730,352 L 734,322 L 740,352 L 742,396 Z" fill="#d2ccb8" stroke="#9d947e" stroke-width="1.3"/>
+      <path d="M 750,396 L 756,338 L 761,310 L 766,338 L 772,396 Z" fill="#dad4c0" stroke="#9d947e" stroke-width="1.3"/>
+      <path d="M 780,396 L 785,358 L 789,332 L 793,358 L 798,396 Z" fill="#cdc7b3" stroke="#9d947e" stroke-width="1.3"/>
+      <path d="M 806,396 L 810,368 L 814,348 L 818,368 L 822,396 Z" fill="#d6d0bc" stroke="#9d947e" stroke-width="1.3"/>
+      <line x1="720" y1="397" x2="828" y2="397" stroke="#c9bda3" stroke-width="1.2"/>
+      <text x="770" y="416" text-anchor="middle" font-size="12.5" fill="#5a3a24" font-family="Songti SC, STSong, serif">石笋 · 直立如笋</text>
+    </svg>
+    <figcaption>图一 · 石材四品：只示意轮廓与纹理特征，实际尺度差异很大。看的是“能不能顺着纹理叠”，不是颜色好不好看。</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>石种</th><th>本质</th><th>形态特征</th><th>宜用于</th><th>画意</th></tr></thead>
+    <tbody>
+      <tr><td>湖石<br>（太湖石）</td><td>石灰岩，长期水溶蚀</td><td>宛转玲珑、孔窍相通，旧传米芾相石四字：瘦、皱、漏、透</td><td>池山、峰石、主景</td><td>卷云皴：圆转连绵</td></tr>
+      <tr><td>黄石</td><td>石英砂岩</td><td>棱角方硬、块面层叠，纹理多平直</td><td>峭壁、秋山、驳岸</td><td>斧劈皴：刚劲斩截</td></tr>
+      <tr><td>宣石</td><td>产安徽宣城一带</td><td>色白如雪，竖向棱脊</td><td>冬山、墙阴背光处</td><td>雪景留白</td></tr>
+      <tr><td>石笋<br>（笋石）</td><td>青灰带白纹</td><td>直立细长，状如竹笋</td><td>春山配竹、门侧点景</td><td>竹石图</td></tr>
+      <tr><td>英石<br>（岭南一路）</td><td>产广东英德</td><td>青灰、皱透瘦硬，体量偏小</td><td>庭园点景、配合塑石与水庭</td><td>比江南更“瘦硬”</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <div class="h">铁 律</div>
+    <p style="margin:0">一园之内石材宜纯，混用则争。个园四季各用一石，正是<strong>以石定季</strong>——春石笋、夏湖石、秋黄石、冬宣石，一园之内换的只是石，不是手法。</p>
+  </div>
+
+  <h2 id="s4">四 · 体式：按位置分的八类</h2>
+
+  <p>《园冶·掇山》先按“山在哪里”分类，因为位置决定了它必须解决什么问题。</p>
+
+  <ul>
+    <li><strong>园山</strong>——园中主山，独立成景，四面可看，难度最高。</li>
+    <li><strong>厅山</strong>——厅堂正前方的对景，主要解决“从一个固定视点看过去好不好看”。</li>
+    <li><strong>楼山 / 阁山</strong>——依附楼阁，可登可眺，山与建筑互为观景台。</li>
+    <li><strong>书房山</strong>——小体量、近距离，供静观，重姿态不重气势。</li>
+    <li><strong>池山</strong>——临水或入水，山影入池，等于自动多出第二重山。</li>
+    <li><strong>峭壁山</strong>——倚墙作假崖。计成说“藉以粉壁为纸，以石为绘也”：白墙当画纸，石头当笔墨。</li>
+    <li><strong>内室山</strong>——室内小景，掌上山水。</li>
+    <li><strong>山石池、峰石</strong>——单点式的“句法”，一峰独立也是一篇。</li>
+  </ul>
+
+  <p>其中<strong>峭壁山最见巧思，也最省钱</strong>：不需要堆出完整山体，只需要在白墙前“画”出山的外轮廓，剩下的交给观者的想象。这是中国园林最经济的一招——<em>把白墙当成留白</em>。</p>
+
+  <h2 id="s5">五 · 做法八要</h2>
+
+  <p>顺序即工序。八条不是并列的清单，是一条从“看地”走到“收顶”的施工逻辑。</p>
+
+  <figure>
+    <svg viewBox="14 24 592 518" role="img" aria-label="叠山立面解剖图：收顶、主峰、客山、洞、壑、岫、山麓">
+      <rect x="0" y="0" width="940" height="560" fill="#f7f2e6"/>
+      <rect x="20" y="30" width="580" height="400" fill="#fbf8f0" stroke="#ded2b8"/>
+      <text x="36" y="56" font-size="15" font-weight="700" fill="#5a3a24" font-family="Songti SC, STSong, serif">叠山立面：一座山的解剖</text>
+      <line x1="20" y1="420" x2="600" y2="420" stroke="#c9bda3" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+      <path d="M 90,420 L 106,412 L 122,400 L 136,406 L 150,388 L 166,394 L 180,370 L 192,362 L 204,332 L 216,340 L 228,306 L 240,286 L 252,250 L 264,260 L 274,220 L 286,204 L 294,166 L 302,148 L 308,126 L 316,112 L 322,102 L 330,126 L 338,142 L 348,160 L 358,184 L 370,204 L 382,226 L 392,242 L 404,230 L 414,206 L 426,216 L 436,188 L 448,196 L 460,170 L 472,158 L 482,154 L 492,174 L 504,196 L 516,208 L 528,230 L 540,246 L 552,274 L 560,302 L 560,420 Z" fill="#bcb2a1" stroke="#8a8070" stroke-width="2"/>
+
+      <g stroke="#a2988a" stroke-width="1" fill="none" opacity="0.7">
+        <path d="M 204,332 L 240,324 L 252,278"/>
+        <path d="M 286,204 L 320,200 L 346,178"/>
+        <path d="M 294,166 L 276,188 L 282,224"/>
+        <path d="M 330,126 L 346,158 L 340,194"/>
+        <path d="M 414,206 L 440,208 L 452,188"/>
+        <path d="M 460,170 L 490,180 L 498,204"/>
+        <path d="M 528,230 L 556,238 L 560,270"/>
+      </g>
+
+      <path d="M 392,242 C 386,282 394,332 384,392" fill="none" stroke="#7d7464" stroke-width="3"/>
+      <path d="M 392,242 C 386,282 394,332 384,392" fill="none" stroke="#5f5749" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <path d="M 286,420 C 286,372 294,352 308,352 C 324,352 332,372 332,420 Z" fill="#5b5348"/>
+      <ellipse cx="309" cy="398" rx="8" ry="4.5" fill="#e8dfc9" opacity="0.85"/>
+      <ellipse cx="316" cy="138" rx="6" ry="4" fill="#544c41"/>
+
+      <circle cx="56" cy="400" r="4" fill="#5a3a24"/>
+      <line x1="56" y1="406" x2="56" y2="418" stroke="#5a3a24" stroke-width="2.2"/>
+      <line x1="66" y1="402" x2="296" y2="134" stroke="#b8493f" stroke-width="1.5" stroke-dasharray="7 5"/>
+      <path d="M 301,128 L 288,133 L 293,142 Z" fill="#b8493f"/>
+      <text x="86" y="290" font-size="12" fill="#963a31" font-family="Songti SC, STSong, serif">高远 · 仰视</text>
+
+      <g font-size="13" fill="#a86b3c" font-family="Songti SC, STSong, serif">
+        <circle cx="322" cy="90" r="11" fill="#fffdf7" stroke="#a86b3c" stroke-width="2"/>
+        <text x="322" y="95" text-anchor="middle">1</text>
+
+        <circle cx="262" cy="154" r="11" fill="#fffdf7" stroke="#a86b3c" stroke-width="2"/>
+        <text x="262" y="159" text-anchor="middle">2</text>
+        <line x1="272" y1="158" x2="300" y2="166" stroke="#a86b3c" stroke-width="1.2"/>
+
+        <circle cx="458" cy="132" r="11" fill="#fffdf7" stroke="#a86b3c" stroke-width="2"/>
+        <text x="458" y="137" text-anchor="middle">3</text>
+        <line x1="464" y1="142" x2="478" y2="152" stroke="#a86b3c" stroke-width="1.2"/>
+
+        <circle cx="308" cy="392" r="11" fill="#fffdf7" stroke="#a86b3c" stroke-width="2"/>
+        <text x="308" y="397" text-anchor="middle">4</text>
+
+        <circle cx="378" cy="316" r="11" fill="#fffdf7" stroke="#a86b3c" stroke-width="2"/>
+        <text x="378" y="321" text-anchor="middle">5</text>
+
+        <circle cx="350" cy="124" r="11" fill="#fffdf7" stroke="#a86b3c" stroke-width="2"/>
+        <text x="350" y="129" text-anchor="middle">6</text>
+        <line x1="341" y1="130" x2="326" y2="136" stroke="#a86b3c" stroke-width="1.2"/>
+
+        <circle cx="146" cy="366" r="11" fill="#fffdf7" stroke="#a86b3c" stroke-width="2"/>
+        <text x="146" y="371" text-anchor="middle">7</text>
+        <line x1="155" y1="372" x2="176" y2="382" stroke="#a86b3c" stroke-width="1.2"/>
+      </g>
+
+      <text x="34" y="456" font-size="12.5" fill="#3a342c" font-family="Songti SC, STSong, serif">① 收顶｜峰顶不作尖齐，参差错落以收气脉</text>
+      <text x="34" y="480" font-size="12.5" fill="#3a342c" font-family="Songti SC, STSong, serif">② 主峰｜全山最高者，位置居要，统领视线</text>
+      <text x="34" y="504" font-size="12.5" fill="#3a342c" font-family="Songti SC, STSong, serif">③ 客山｜低于主峰，作“奔趋”之势，主次分明</text>
+      <text x="34" y="528" font-size="12.5" fill="#3a342c" font-family="Songti SC, STSong, serif">④ 洞｜山腹中空，可穿可游，虚实由此生</text>
+      <text x="340" y="456" font-size="12.5" fill="#3a342c" font-family="Songti SC, STSong, serif">⑤ 壑｜沟谷深槽，把山劈成两半，破板滞</text>
+      <text x="340" y="480" font-size="12.5" fill="#3a342c" font-family="Songti SC, STSong, serif">⑥ 岫｜岩窦小孔，透气透光，山有呼吸</text>
+      <text x="340" y="504" font-size="12.5" fill="#3a342c" font-family="Songti SC, STSong, serif">⑦ 山麓｜“未山先麓”，从坡脚散石做起</text>
+    </svg>
+    <figcaption>图二 · 叠山立面解剖（结构示意，非任何具体园林的实测图）。主峰偏踞不居中，山脚外散、山顶内收，中段靠壑破开——这三处关系对了，山就立住了。</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><b>相地定观</b>先定“从哪里看、在哪里被看”，再定山形。山是给视点做的，不是给平面做的。同一个堆法，从厅里看是从山下看，很多时候只能看一面——那一面的轮廓就是全部。</li>
+    <li><b>未山先麓</b>从坡脚做起：散石、土坡、矮树先铺开，山才有“长出来”的根。《园冶》所谓“未山先麓”。反过来，先堆主峰再由上往下收，十有八九收成一只馒头。</li>
+    <li><b>主峰客山</b>一山只许一个主。“主峰最宜高耸，客山须是奔趋”——客山不是第二座山，是主峰的余势与配角，走势必须朝主峰。</li>
+    <li><b>三远取势</b>高远（仰视则峻）、深远（穿洞越壑则深）、平远（隔水远望则阔）。一园三远俱全极难，得其二即为佳构。</li>
+    <li><b>峰峦洞壑</b>峰为骨、峦为肉、洞为腹、壑为脉、岫为息。洞可穿、壑可望、岫透气，山才活。</li>
+    <li><b>依皴择石</b>石有纹理，如画有皴法。叠时须<strong>顺纹</strong>，逆纹则散——这是匠作与画理唯一的硬接口。</li>
+    <li><b>收顶藏拙</b>山顶不作尖齐，参差错落，以碎石、小峰、藤蔓收束。顶齐则板，顶尖则俗。</li>
+    <li><b>山水相依</b>山得水而活，水得山而媚。山脚必临水或俯池，倒影即第二重山。</li>
+  </ol>
+
+  <p>旧法另有一条常被忽略的：山体分<strong>上（收顶）、中（山腰）、下（山麓）三截</strong>，体量递减、石纹渐变，山才有远近层次。此为“三停”。</p>
+
+  <h2 id="s6">六 · 标准与忌病</h2>
+
+  <h3>相石四字</h3>
+  <p><strong>瘦</strong>（骨立不肥）、<strong>皱</strong>（纹理起伏）、<strong>漏</strong>（孔窍相通）、<strong>透</strong>（内外贯通）。旧传米芾相石之说，明清沿用为湖石审美的定论。四字里“瘦”讲体态，“皱”讲质感，“漏”“透”讲的其实都是<em>虚实</em>——石头里要有空，山才不死。</p>
+
+  <h3>《园冶》点名的俗病</h3>
+  <ul>
+    <li><strong>排如炉烛花瓶</strong>——把石头摆成对称器物</li>
+    <li><strong>列似刀山剑树</strong>——尖石林立如兵器</li>
+    <li><strong>峰虚五老</strong>——硬凑五座峰头</li>
+    <li><strong>池凿四方</strong>——水池做成方池</li>
+    <li><strong>下洞上台、东亭西榭</strong>——套路化堆砌</li>
+  </ul>
+
+  <p>这五条至今有效，因为它们指的不是形式，而是<strong>动机</strong>：为了让石头“有样子”而摆石头，而不是为了让山“有势”而叠石头。</p>
+
+  <blockquote>
+    “虽由人作，宛自天开。”
+    <span>——明 · 计成《园冶 · 园说》</span>
+  </blockquote>
+
+  <h2 id="s7">七 · 实例拆解：环秀山庄</h2>
+
+  <h3>这座山的分量</h3>
+  <p>园在苏州景德路，全庄约三亩，<strong>假山占地约半亩，主峰高约七米余</strong>，是苏州现存假山中最高、最完整的一座。清代叠山名家<strong>戈裕良</strong>于嘉庆十二年（1807）为园主孙均堆叠此山，向有“尺幅千里”之誉，学界多以它为苏州假山之最。</p>
+
+  <p>它高明的根子在于：<strong>这是一座“园山”，不是“厅山”。</strong>多数名园的假山靠墙而立（峭壁山）或作厅前对景（厅山），只需做一面成景。环秀山庄的山独立于池上，北、西、南三面临水，三面可看，还要在内部做出可穿可登的洞壑——三面成景 × 内部可游，难度是乘出来的，不是加出来的。</p>
+
+  <figure>
+    <svg viewBox="0 0 980 540" role="img" aria-label="环秀山庄平面示意：厅堂、水池、假山与十一段游线">
+      <defs>
+        <marker id="gaze2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b8493f"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="980" height="540" fill="#f7f2e6"/>
+
+      <rect x="74" y="66" width="832" height="452" fill="#fbf8f0" stroke="#9c8a6e" stroke-width="4"/>
+
+      <path d="M 340,250 C 336,216 380,196 430,196 C 480,196 520,188 560,198 C 596,206 612,238 606,268 C 600,300 560,316 510,314 C 460,312 410,308 372,302 C 344,296 342,272 340,250 Z" fill="#cfe3e6" stroke="#8fb3b8" stroke-width="2"/>
+      <path d="M 372,236 C 410,226 450,244 490,232 C 530,220 560,240 588,232" fill="none" stroke="#a9c9cd" stroke-width="1.6"/>
+      <path d="M 368,282 C 410,274 450,292 492,280 C 534,268 566,286 596,278" fill="none" stroke="#a9c9cd" stroke-width="1.6"/>
+      <text x="470" y="256" text-anchor="middle" font-size="14" fill="#2f4a52" font-family="Songti SC, STSong, serif">池</text>
+
+      <path d="M 556,486 L 552,452 L 566,432 L 578,392 L 596,404 L 610,368 L 634,382 L 648,346 L 674,358 L 692,330 L 716,346 L 738,332 L 762,352 L 786,342 L 806,368 L 826,384 L 834,420 L 846,448 L 838,480 L 806,496 L 748,500 L 676,500 L 606,498 L 570,496 Z" fill="#bcb2a1" stroke="#8a8070" stroke-width="2"/>
+      <g stroke="#a2988a" stroke-width="1" fill="none" opacity="0.7">
+        <path d="M 596,404 L 630,420 L 656,404"/>
+        <path d="M 648,346 L 660,380 L 650,410"/>
+        <path d="M 692,330 L 706,368 L 700,396"/>
+        <path d="M 738,332 L 748,368 L 740,398"/>
+        <path d="M 786,342 L 798,378 L 792,412"/>
+        <path d="M 826,384 L 806,420 L 812,452"/>
+      </g>
+
+      <path d="M 628,500 L 644,472 L 666,456 L 688,446 L 702,424 L 708,408 L 696,402 L 682,418 L 660,430 L 640,446 L 618,474 L 610,500 Z" fill="#f7f2e6" stroke="#a2988a" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="666" y="428" font-size="11" fill="#8a5a3b" font-family="Songti SC, STSong, serif">壑</text>
+
+      <ellipse cx="598" cy="462" rx="24" ry="14" fill="none" stroke="#6b6154" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <text x="598" y="486" text-anchor="middle" font-size="10.5" fill="#6b6154" font-family="Songti SC, STSong, serif">洞</text>
+
+      <line x1="640" y1="454" x2="678" y2="426" stroke="#8a5a3b" stroke-width="7" stroke-linecap="round"/>
+      <line x1="640" y1="454" x2="678" y2="426" stroke="#c8a486" stroke-width="2" stroke-linecap="round"/>
+      <text x="700" y="450" font-size="10.5" fill="#8a5a3b" font-family="Songti SC, STSong, serif">飞梁</text>
+
+      <path d="M 706,326 L 717,346 L 695,346 Z" fill="#7a3f2a"/>
+      <text x="706" y="312" text-anchor="middle" font-size="11" fill="#7a3f2a" font-family="Songti SC, STSong, serif">主峰 约七米余</text>
+      <text x="800" y="330" font-size="10.5" fill="#6b6154" font-family="Songti SC, STSong, serif">次峰</text>
+      <text x="580" y="494" font-size="10.5" fill="#f7f2e6" font-family="Songti SC, STSong, serif">山麓</text>
+
+      <rect x="104" y="436" width="90" height="58" fill="#f1e7d3" stroke="#8a7a63" stroke-width="1.6"/>
+      <text x="149" y="470" text-anchor="middle" font-size="12" fill="#3a342c" font-family="Songti SC, STSong, serif">门厅</text>
+
+      <rect x="300" y="96" width="170" height="64" fill="#f1e7d3" stroke="#8a7a63" stroke-width="1.8"/>
+      <rect x="310" y="106" width="150" height="44" fill="none" stroke="#b9a988" stroke-width="1.1"/>
+      <text x="385" y="134" text-anchor="middle" font-size="13" fill="#3a342c" font-family="Songti SC, STSong, serif">有穀堂</text>
+
+      <rect x="120" y="150" width="96" height="56" fill="#f1e7d3" stroke="#8a7a63" stroke-width="1.6"/>
+      <text x="168" y="182" text-anchor="middle" font-size="10.5" fill="#3a342c" font-family="Songti SC, STSong, serif">补秋山房</text>
+
+      <path d="M 285,265 L 302,275 L 302,295 L 285,305 L 268,295 L 268,275 Z" fill="#f1e7d3" stroke="#8a7a63" stroke-width="1.6"/>
+      <text x="285" y="322" text-anchor="middle" font-size="10.5" fill="#3a342c" font-family="Songti SC, STSong, serif">问泉亭</text>
+
+      <rect x="236" y="352" width="118" height="44" fill="#f1e7d3" stroke="#8a7a63" stroke-width="1.6"/>
+      <text x="295" y="372" text-anchor="middle" font-size="10.5" fill="#3a342c" font-family="Songti SC, STSong, serif">半潭秋水</text>
+      <text x="295" y="386" text-anchor="middle" font-size="10.5" fill="#3a342c" font-family="Songti SC, STSong, serif">一房山</text>
+
+      <path d="M 149,436 C 149,404 154,380 162,352 C 172,318 182,290 196,262 C 210,234 236,204 268,182 L 300,164 L 330,164 C 350,168 370,172 386,180 C 380,206 360,224 340,240 C 322,254 306,268 296,280 L 285,296 C 288,320 292,340 294,356 L 296,392 C 330,412 380,436 440,452 C 486,464 528,472 562,478 C 582,472 592,458 600,444 C 620,454 638,464 654,470 C 666,452 682,420 694,388 C 700,372 702,358 704,342 C 692,326 674,310 654,300 C 626,286 620,268 622,244 C 620,224 600,200 566,186 C 520,178 470,176 420,178 C 360,180 300,180 250,182 L 214,186 C 196,206 172,240 160,280 C 148,320 142,380 145,420 L 149,436" fill="none" stroke="#c0703c" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+
+      <line x1="400" y1="168" x2="692" y2="332" stroke="#b8493f" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#gaze2)"/>
+
+      <g font-size="12" fill="#fff" font-family="Songti SC, STSong, serif">
+        <circle cx="149" cy="420" r="11" fill="#a86b3c"/><text x="149" y="425" text-anchor="middle">1</text>
+        <circle cx="196" cy="262" r="11" fill="#a86b3c"/><text x="196" y="267" text-anchor="middle">2</text>
+        <circle cx="272" cy="166" r="11" fill="#a86b3c"/><text x="272" y="171" text-anchor="middle">3</text>
+        <circle cx="285" cy="285" r="11" fill="#a86b3c"/><text x="285" y="290" text-anchor="middle">4</text>
+        <circle cx="300" cy="400" r="11" fill="#a86b3c"/><text x="300" y="405" text-anchor="middle">5</text>
+        <circle cx="562" cy="478" r="11" fill="#a86b3c"/><text x="562" y="483" text-anchor="middle">6</text>
+        <circle cx="612" cy="432" r="11" fill="#a86b3c"/><text x="612" y="437" text-anchor="middle">7</text>
+        <circle cx="654" cy="470" r="11" fill="#a86b3c"/><text x="654" y="475" text-anchor="middle">8</text>
+        <circle cx="722" cy="356" r="11" fill="#a86b3c"/><text x="722" y="361" text-anchor="middle">9</text>
+        <circle cx="622" cy="244" r="11" fill="#a86b3c"/><text x="622" y="249" text-anchor="middle">10</text>
+        <circle cx="222" cy="190" r="11" fill="#a86b3c"/><text x="222" y="195" text-anchor="middle">11</text>
+      </g>
+    </svg>
+    <figcaption>图三 · 环秀山庄平面示意（据现存格局概括绘制，非实测测绘）。橙色实线为游线，①—⑪ 为停留点，红色虚线为有穀堂正观视线。</figcaption>
+  </figure>
+
+  <h3>八要对位</h3>
+  <ol class="steps">
+    <li><b>相地定观</b>主视点是北面的有穀堂与西廊；山踞东南，与厅之间隔着整片水面，正面留足观看距离。主峰偏踞一角、不居中，正合计成“主石虽忌于居中”。</li>
+    <li><b>未山先麓</b>西南山脚不作一刀切的驳岸，散石、石矶、坡脚层层入水。山是“从水里长出来”的，不是“摆在水边”的。</li>
+    <li><b>主峰客山</b>主峰东南，次峰向西北低伏，连成一条“奔趋”的脊线；主峰最高、最陡、最窄，余者只作余脉与过渡。</li>
+    <li><b>三远取势</b>高远——山脚仰看主峰，壁立如削；深远——进洞后光线骤暗，磴道盘旋不见尽头；平远——隔池北望，山影全入水中。一园三远俱全，这才是“尺幅千里”四个字的实际内容。</li>
+    <li><b>峰峦洞壑</b>峰、峦、洞、壑、岫俱全，洞可穿、壑可望、脊可登。它是全园<strong>唯一能“走进去”的山</strong>。</li>
+    <li><b>依皴择石</b>纯用湖石。湖石圆转，故山势连绵不断。石缝间用<strong>“钩带法”</strong>——大小石互相钩带联络，据钱泳《履园丛话》记戈裕良自道“如造环桥法”，故不用横梁而洞顶自固。这是他能把山做得又高又空的技术底牌。</li>
+    <li><b>收顶藏拙</b>山顶不做单尖，峰头错落、余脉分张，石缝间植松柏、络石，把轮廓软掉。远看是山，近看才是石。</li>
+    <li><b>山水相依</b>池在山北，山三面临水。山影入池，等于把半亩山复制了第二遍，视觉上放大数倍——这是“小中见大”最省力也最见效的一招。</li>
+  </ol>
+
+  <h3>游线：十一段，十一种“看法”</h3>
+
+  <table>
+    <thead><tr><th>站</th><th>位置</th><th>这一站在做什么</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td>门厅</td><td>入院即被墙廊遮住，山只露一角——障</td></tr>
+      <tr><td>②</td><td>西廊</td><td>柱与墙把山切成一幅幅——夹、框</td></tr>
+      <tr><td>③</td><td>有穀堂</td><td>厅中正观全山，第一幅“全景”——对景</td></tr>
+      <tr><td>④</td><td>问泉亭</td><td>临水近观，山势压在水上</td></tr>
+      <tr><td>⑤</td><td>半潭秋水一房山</td><td>看水里的山——倒影借景</td></tr>
+      <tr><td>⑥</td><td>山脚洞口</td><td>进洞，空间骤然压缩——抑</td></tr>
+      <tr><td>⑦</td><td>洞中磴道</td><td>盘旋而上，不知山有多深——深远</td></tr>
+      <tr><td>⑧</td><td>壑底</td><td>出洞仰望，飞梁横跨头顶——险</td></tr>
+      <tr><td>⑨</td><td>飞梁 · 主峰</td><td>跨过深谷登顶，回望池与厅——扬</td></tr>
+      <tr><td>⑩</td><td>池东岸</td><td>下山即水，山复归于水——收</td></tr>
+      <tr><td>⑪</td><td>补秋山房</td><td>退出画面，游线合拢</td></tr>
+    </tbody>
+  </table>
+
+  <p>节奏可以一句话背下来：<strong>遮—切—全—近—影—暗—深—险—高—水—收</strong>。半亩石头，给了十一次互不重复的观看方式。这才是“步移景异”的真意：不是“每一步都好看”，是“每一步都看到不同的东西”。</p>
+
+  <h3>三个可以直接搬走的手法</h3>
+  <ul>
+    <li><strong>不要一次给全景</strong>。先遮一角，再给整幅——观众的第二眼比第一眼值钱。</li>
+    <li><strong>洞是空间的逗号</strong>。暗、窄、低，才有出来那一下的“豁然”。</li>
+    <li><strong>让山照镜子</strong>。水面是第二个山，是成本最低的“放大术”。</li>
+  </ul>
+
+  <h2 id="s8">八 · 传承与当代</h2>
+
+  <p>技艺层面，苏州<strong>香山帮</strong>传统建筑营造技艺（含叠石），作为“中国传统木结构营造技艺”的组成部分，2009 年列入联合国教科文组织人类非物质文化遗产代表作名录。</p>
+
+  <p>匠作另有“十法”口诀：<strong>安、连、接、斗、挎、拼、悬、剑、卡、垂</strong>——讲的不是造型，全是石头之间怎么“咬住”，即结构咬合。</p>
+
+  <p>当代新园林多用塑石、钢材、GRC 代石，便宜、快、可做大，但放弃了“石纹顺逆”的讲究，观感普遍板滞。要判断一座新假山的好坏，仍旧回到最朴素的两问：<em>远看有没有山势？近看能不能走进去？</em></p>
+
+  <div class="foot">
+    本文为资料整理版，图为结构示意与格局概括，非实测测绘；文中年代、人名、园名及技艺名录均经核对，评述部分为整理者判断。<br>
+    主要依据：计成《园冶·掇山》、文震亨《长物志》、钱泳《履园丛话》及苏州古典园林现存实例。
+  </div>
+
+</div>
+</div>
+</body>
+</html>
