@@ -276,21 +276,33 @@ def hexo_generate():
 
 
 def check_no_empty_pages():
-    """检查有没有 0 字节的 index.html —— 那是渲染异常的标志，
-    上线后就是白屏（踩过：card_post_count 读空 serverURL 抛异常）。"""
+    """检查有没有异常的 index.html，那是渲染出错的标志，上线后就是白屏。
+    真实案例：card_post_count 读空 serverURL 抛异常，首页只剩 0 字节。
+
+    但阈值不能一刀切 —— 白屏是「空」，而独立的短 HTML 页本来就可能只有几百字节
+    （自测页 384 字节，完全正常）。所以：先看是不是 0 字节/近乎空的，
+    再排除 manual* 目录下的独立页，避免误报把正常页判死。"""
     bad = []
     for f in glob.glob(os.path.join(ROOT, 'public', '**', 'index.html'), recursive=True):
         try:
-            if os.path.getsize(f) < 1024:
-                bad.append((f, os.path.getsize(f)))
+            size = os.path.getsize(f)
         except OSError:
-            pass
+            continue
+        rel = os.path.relpath(f, os.path.join(ROOT, 'public'))
+        is_manual = rel.split(os.sep)[0].startswith('manual')
+        if is_manual:
+            # 独立页：只要不是空的就行（它们不经过主题渲染，不会出白屏）
+            if size < 120:
+                bad.append((f, size, '独立页近乎空'))
+            continue
+        if size < 1024:
+            bad.append((f, size, '疑似白屏'))
     if bad:
-        err(f'发现 {len(bad)} 个异常小的页面（可能是白屏）：')
-        for f, s in bad[:8]:
-            dim(f'{s} 字节  {os.path.relpath(f, ROOT)}')
+        err(f'发现 {len(bad)} 个异常页面：')
+        for f, s, why in bad[:8]:
+            dim(f'{s} 字节  [{why}]  {os.path.relpath(f, ROOT)}')
         return False
-    ok(f'全部页面正常（无 0 字节白屏）')
+    ok('全部页面正常（无白屏、无空页）')
     return True
 
 
@@ -1236,6 +1248,210 @@ def cmd_favicon(args):
     return full_deploy(msg='favicon: 更新站点图标')
 
 
+# ---------------------------------------------------------------- 子命令：manual
+
+def _sr_path(slug):
+    """slug -> source 下的目录名，如 yuanlin -> manual-yuanlin。"""
+    return f'manual-{slug}' if not slug.startswith('manual') else slug
+
+
+def ensure_skip_render(dirname):
+    """确保 _config.yml 的 skip_render 里有 dirname/*。
+    这一步最容易漏 —— 漏了 Hexo 会把独立 HTML 当模板渲染，产物直接崩。
+    返回 True 表示做了改动。"""
+    cfg = os.path.join(ROOT, '_config.yml')
+    with open(cfg, 'r', encoding='utf-8') as f:
+        lines = f.readlines()
+    rule = f'  - {dirname}/*\n'
+    if any(ln.strip() == f'- {dirname}/*' for ln in lines):
+        dim(f'skip_render 已有 {dirname}/*')
+        return False
+    # 找到 skip_render: 行，插到该块最后
+    for i, ln in enumerate(lines):
+        if re.match(r'^skip_render:\s*$', ln):
+            j = i + 1
+            while j < len(lines) and re.match(r'^\s+-\s', lines[j]):
+                j += 1
+            lines.insert(j, rule)
+            with open(cfg, 'w', encoding='utf-8') as f:
+                f.writelines(lines)
+            ok(f'skip_render 追加 {dirname}/*')
+            return True
+    # 没有 skip_render 块，新建一个
+    with open(cfg, 'a', encoding='utf-8') as f:
+        f.write(f'\nskip_render:\n{rule}')
+    ok(f'skip_render 新建并追加 {dirname}/*')
+    return True
+
+
+def ensure_pin(slug, title, desc, date=None):
+    """往 columns.js 对应栏目的 pins 数组追加一条（已存在则跳过）。
+    pins 是给独立页用的 —— 它们不走文章分类，只能手动挂进栏目。"""
+    # pins 在哪个栏目：先按 slug 推断，找不到就放学习
+    col_slug = None
+    for cand in ('xuexi', 'suigan', 'jinghua', 'shiting'):
+        rng = find_sub_column(cand)
+        if not rng:
+            continue
+        start, end = rng
+        with open(COLUMNS_JS, 'r', encoding='utf-8') as f:
+            seg = f.readlines()[start:end + 1]
+        if any('pins:' in ln for ln in seg):
+            col_slug = cand
+            break
+    if not col_slug:
+        warn('columns.js 里没找到任何带 pins 的栏目，跳过挂载')
+        return False
+
+    path = _sr_path(slug) + '/'
+    with open(COLUMNS_JS, 'r', encoding='utf-8') as f:
+        lines = f.readlines()
+    txt = ''.join(lines)
+    if f"path: '{path}'" in txt:
+        dim(f'pins 已有 {path}，跳过')
+        return False
+
+    start, end = find_sub_column(col_slug)
+    # 找 pins: [ 的行
+    pins_line = None
+    for i in range(start, end + 1):
+        if re.search(r'pins:\s*\[', lines[i]):
+            pins_line = i
+            break
+    if pins_line is None:
+        die(f'「{col_slug}」里没有 pins 数组')
+
+    # 找数组闭合的 ']'
+    depth = 0
+    close_line = None
+    for j in range(pins_line, end + 1):
+        depth += lines[j].count('[') - lines[j].count(']')
+        if depth <= 0:
+            close_line = j
+            break
+    if close_line is None:
+        die('pins 数组没闭合')
+
+    # 缩进跟已有 pin 条目对齐（实测）
+    indent = ' ' * 6
+    for j in range(pins_line + 1, close_line):
+        if lines[j].strip().startswith('{'):
+            indent = re.match(r'[ \t]*', lines[j]).group(0)
+            break
+
+    date = date or time.strftime('%Y-%m-%d')
+    block = (f"{indent}{{\n"
+             f"{indent}  title: {js_str(title)},\n"
+             f"{indent}  path: {js_str(path)},\n"
+             f"{indent}  desc: {js_str(desc)},\n"
+             f"{indent}  date: {js_str(date)}\n"
+             f"{indent}}}\n")
+
+    # 给原末个 pin 补尾逗号，新块插到 ']' 前（与 insert_items_into_column 同一套路）
+    last_elem = None
+    for j in range(close_line - 1, pins_line, -1):
+        if lines[j].strip():
+            last_elem = j
+            break
+    if last_elem and not lines[last_elem].rstrip().endswith(','):
+        lines[last_elem] = lines[last_elem].rstrip() + ',\n'
+    lines.insert(close_line, block)
+
+    with open(COLUMNS_JS, 'w', encoding='utf-8') as f:
+        f.writelines(lines)
+    ok(f'已挂进「{col_slug}」栏目 pins（{path}）')
+    return True
+
+
+def cmd_manual(args):
+    """上传一个独立的 HTML 页面，并挂进栏目。
+
+    这条命令是「上传 HTML 独立页」的固化流程，2027-01-02 手工做过三次
+    （manual / manual-duanju / manual-yuanlin），每次都要走：
+      建目录 → 补 DOCTYPE → 改 skip_render → 改 pins → 构建验证
+    现在一条命令搞定。
+    """
+    src = args.file
+    if not os.path.exists(src):
+        die(f'文件不存在: {src}')
+    if not src.lower().endswith(('.html', '.htm')):
+        die('只接受 .html / .htm')
+
+    slug = args.slug or re.sub(r'[^\w-]+', '-',
+                               os.path.splitext(os.path.basename(src))[0]).strip('-').lower()
+    slug = slug.strip('-')
+    if not slug:
+        die('推不出 slug，请用 --slug 指定')
+    # URL 里不要出现中文。中文文件名会生成 manual-中国园林.../ 这种地址，
+    # 复制粘贴/分享时会被转义成一长串 %E4%B8%AD，很难看也不好传播。
+    if re.search(r'[^\x00-\x7F]', slug):
+        die(f'slug 里有非 ASCII 字符（{slug}）。\n'
+            f'  URL 用中文会变成 %E4%B8%AD 这种编码，请显式指定英文短名：\n'
+            f'  --slug yuanlin')
+
+    dirname = _sr_path(slug)
+    dest_dir = os.path.join(ROOT, 'source', dirname)
+    dest = os.path.join(dest_dir, 'index.html')
+
+    raw = open(src, 'rb').read()
+    s = raw.decode('utf-8', errors='replace')
+
+    # 1. 补 DOCTYPE —— 缺了会进怪异模式（踩过）
+    if not s.lstrip().lower().startswith('<!doctype'):
+        s = '<!DOCTYPE html>\n' + s.lstrip()
+        ok('已补 <!DOCTYPE html>（原文件缺，会进怪异模式）')
+    else:
+        dim('DOCTYPE 已存在')
+
+    # 2. 标题与外部依赖体检
+    m = re.search(r'<title[^>]*>([^<]*)</title>', s, re.I)
+    title = args.title or (m.group(1).strip() if m else '')
+    if not title:
+        m2 = re.search(r'<h1[^>]*>([^<]*)</h1>', s, re.I)
+        title = (m2.group(1).strip() if m2 else slug)
+    ext = re.findall(r'(?:src|href)="(https?://[^"]+)"', s)
+    if ext:
+        warn(f'页面引用了 {len(ext)} 个外部资源，线上可能加载慢或被墙：')
+        for u in ext[:5]:
+            dim(u)
+    else:
+        ok('无外部资源依赖（自包含）')
+
+    outs = [str(p) for p in re.findall(r'<path[^>]*d="([^"]{80,})"', s)]
+    n_svg = len(re.findall(r'<svg', s, re.I))
+    if n_svg:
+        dim(f'含 {n_svg} 个 SVG')
+
+    # 3. 写文件
+    if args.dry:
+        info(f'--dry：将写入 source/{dirname}/index.html（{len(s.encode("utf-8"))} 字节），不落盘')
+        info(f'       标题「{title}」，slug「{slug}」')
+        return True
+
+    os.makedirs(dest_dir, exist_ok=True)
+    with open(dest, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(s)
+    ok(f'已写入 source/{dirname}/index.html（{os.path.getsize(dest)} 字节）')
+
+    # 4. skip_render + pins
+    ensure_skip_render(dirname)
+    ensure_pin(slug, title, args.desc or title, args.date)
+
+    # 5. 语法自检
+    rc, out = run(['node', '--check', COLUMNS_JS], timeout=60)
+    if rc != 0:
+        die(f'columns.js 语法错了，请检查：{out[:300]}')
+    ok('columns.js 语法通过')
+
+    if args.no_deploy:
+        info('已跳过构建与推送（--no-deploy）')
+        return True
+
+    return full_deploy(msg=f'post: 新增独立页《{title}》',
+                       verify_paths=[f'/{dirname}/'],
+                       expect=None)
+
+
 # ---------------------------------------------------------------- 子命令：deploy / doctor
 
 def cmd_deploy(args):
@@ -1362,6 +1578,35 @@ def cmd_doctor(args):
     if not os.path.exists(VENV_PY):
         dim('  提示: 装到 venv 里即可 —— pip install Pillow numpy')
 
+    # 10. 独立页是否都进了 skip_render，都挂进了栏目 pins
+    #     漏 skip_render 会被 Hexo 当模板渲染，产物直接崩（踩过）。
+    manual_dirs = [os.path.basename(d) for d in glob.glob(os.path.join(ROOT, 'source', 'manual*'))
+                   if os.path.isdir(d) and os.path.exists(os.path.join(d, 'index.html'))]
+    if manual_dirs:
+        # 注意：上面第 2 步的 s 是 _config.butterfly.yml 的内容，
+        # skip_render 在 _config.yml 里，必须单独读（这里踩过，误报过一次）。
+        with open(os.path.join(ROOT, '_config.yml'), 'r', encoding='utf-8') as f:
+            maincfg = f.read()
+        with open(os.path.join(ROOT, 'scripts', 'columns.js'), 'r', encoding='utf-8') as f:
+            cols = f.read()
+        no_skip, no_pin = [], []
+        for d in manual_dirs:
+            if not re.search(rf'^\s*-\s*{re.escape(d)}/\*\s*$', maincfg, re.M):
+                no_skip.append(d)
+            if f"path: '{d}/'" not in cols:
+                no_pin.append(d)
+        if no_skip:
+            err(f'{len(no_skip)} 个独立页缺 skip_render 规则（构建会崩）：')
+            for d in no_skip:
+                dim(f'{d}  →  python tools/blog.py manual 重跑一次即可补上')
+            problems += 1
+        elif no_pin:
+            warn(f'{len(no_pin)} 个独立页没挂进栏目（线上没有入口，只能靠直链访问）：')
+            for d in no_pin:
+                dim(d)
+        else:
+            ok(f'{len(manual_dirs)} 个独立页 skip_render 与栏目入口都齐')
+
     print()
     if problems == 0:
         ok(f'{C.G}体检通过，没有发现问题{C.X}')
@@ -1408,6 +1653,9 @@ def main():
   # 换头像 / 图标
   python tools/blog.py avatar -f "C:/logo.png"
   python tools/blog.py favicon -f "C:/logo.png"
+
+  # 上传独立 HTML 页面（自动补 DOCTYPE、改 skip_render、挂进栏目、构建推送）
+  python tools/blog.py manual -f "中国园林.html" --slug yuanlin -t "标题" -d "一句话简介"
 
   # 只推送已有改动
   python tools/blog.py deploy -m "fix: 修个错字"
@@ -1461,6 +1709,17 @@ def main():
     p.add_argument('--size', type=int, default=200, help='输出尺寸，默认 200')
     p.add_argument('--dry', action='store_true')
     p.set_defaults(func=cmd_avatar)
+
+    # manual
+    p = sub.add_parser('manual', help='上传独立 HTML 页面并挂进栏目')
+    p.add_argument('-f', '--file', required=True, help='HTML 文件')
+    p.add_argument('--slug', help='URL 短名，默认由文件名生成（如 yuanlin → manual-yuanlin/）')
+    p.add_argument('-t', '--title', help='栏目里显示的标题，默认取 <title>')
+    p.add_argument('-d', '--desc', help='栏目里的一句话简介，默认同标题')
+    p.add_argument('--date', help='显示日期，默认今天')
+    p.add_argument('--no-deploy', action='store_true', help='只写文件，不构建不推送')
+    p.add_argument('--dry', action='store_true')
+    p.set_defaults(func=cmd_manual)
 
     # favicon
     p = sub.add_parser('favicon', help='换站点图标')
