@@ -49,6 +49,12 @@ const COLUMNS = [
         path: 'manual-duanju/',
         desc: 'AI 短剧与电影感的风格谱系、镜头语言与选型对照',
         date: '2026-12-31'
+      },
+      {
+        title: '中国园林：构成五要素与造园七法',
+        path: 'manual-yuanlin/',
+        desc: '以明清江南私家园林为基准，拆解叠山理水到障景借景的观看逻辑',
+        date: '2027-01-02'
       }
     ]
   }
