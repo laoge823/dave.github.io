@@ -169,6 +169,56 @@ const SUB_COLUMNS = [
         size: '6.5 MB'
       }
     ]
+  },
+  {
+    slug: 'shiting/guanziniao',
+    parent: 'shiting',
+    parentName: '视听',
+    name: '新年观鸟',
+    type: 'photo',
+    icon: 'fas fa-feather',
+    desc: '2027 年元旦，树上树下守着拍到的几只白鹭。',
+    intro:
+      '元旦这两天出去转了转，运气不错，碰上一群小白鹭停在树上。' +
+      '黑喙、黑腿、黄脚趾，后颈拖着细长的饰羽，一阵风过来就散开。<br>' +
+      '（各张标题与说明待补，照片本身先放上来。）',
+    items: [
+      {
+        title: '观鸟 01',
+        date: '2027-01-01',
+        src: 'media/shiting/guanziniao/guanziniao-01.jpg',
+        thumb: 'media/shiting/guanziniao/guanziniao-01-thumb.jpg',
+        desc: ''
+      },
+      {
+        title: '观鸟 02',
+        date: '2027-01-01',
+        src: 'media/shiting/guanziniao/guanziniao-02.jpg',
+        thumb: 'media/shiting/guanziniao/guanziniao-02-thumb.jpg',
+        desc: ''
+      },
+      {
+        title: '观鸟 03',
+        date: '2027-01-01',
+        src: 'media/shiting/guanziniao/guanziniao-03.jpg',
+        thumb: 'media/shiting/guanziniao/guanziniao-03-thumb.jpg',
+        desc: ''
+      },
+      {
+        title: '观鸟 04',
+        date: '2027-01-01',
+        src: 'media/shiting/guanziniao/guanziniao-04.jpg',
+        thumb: 'media/shiting/guanziniao/guanziniao-04-thumb.jpg',
+        desc: ''
+      },
+      {
+        title: '观鸟 05',
+        date: '2027-01-01',
+        src: 'media/shiting/guanziniao/guanziniao-05.jpg',
+        thumb: 'media/shiting/guanziniao/guanziniao-05-thumb.jpg',
+        desc: ''
+      }
+    ]
   }
 ];
 
