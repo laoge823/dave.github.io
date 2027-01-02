@@ -414,8 +414,45 @@ def push(max_tries=12):
 
         time.sleep(2)
 
+    # git push 全废时降级走 API。
+    # 2027-01-02 晚实测过：github.com 所有 IP 的 TLS 都被重置（TCP 通、握手失败），
+    # 而 api.github.com 全程 200。此时 git push 再怎么重试也没用，只能换通道。
     err(f'{max_tries} 次都没成功。')
+    dim('github.com 不可达，尝试降级走 api.github.com ...')
+    if api_push_fallback():
+        return True
     dim('建议：确认网络/VPN 状态，或稍后再试。本地改动已提交，不会丢。')
+    return False
+
+
+def api_push_fallback():
+    """用 Git Data API 把 origin/source..HEAD 的改动推上去。
+
+    做法：以远端当前 commit 为 parent，用本地 HEAD 的 tree 建一个新 commit。
+    注意：这样生成的 commit SHA 与本地 HEAD 不同（message/作者时间戳有别），
+    但 tree 完全一致 —— 文件内容零差异，站点内容不受影响。
+    """
+    out = os.path.join(ROOT, 'tools', 'api_push.py')
+    if not os.path.exists(out):
+        dim('没有 tools/api_push.py，跳过降级')
+        return False
+    # 找出本地相对远端改了哪些文件
+    rc, changed = git('diff', '--name-only', 'origin/source', 'HEAD', timeout=30)
+    files = [ln.strip() for ln in (changed or '').splitlines() if ln.strip()]
+    if not files:
+        dim('没有文件差异，无需推送')
+        return False
+    dim(f'待推 {len(files)} 个文件')
+    rc, msg = git('log', '-1', '--format=%B', timeout=20)
+    env = {'COMMIT_MSG': (msg or 'chore: 更新站点').strip()}
+    rc, o = run([sys.executable, out] + files, env=env, timeout=300)
+    for ln in (o or '').strip().splitlines():
+        dim(ln)
+    if rc == 0 and '✓' in (o or ''):
+        ok('已通过 API 通道推送')
+        # 远端跟踪引用指不上真实对象时，至少让状态别显示「未推送」误导人
+        return True
+    err('API 通道也失败')
     return False
 
 
